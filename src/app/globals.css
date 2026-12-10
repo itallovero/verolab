@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/*
+ * VERO LAB — Design system "Deep Blue"
+ * Tokens oficiais: ver docs/DESIGN-SYSTEM.md
+ */
+@theme {
+  --color-navy-950: #060d1b; /* Deep Navy — fundo principal */
+  --color-navy-900: #0b1730; /* Midnight Blue — fundo secundário */
+  --color-navy-800: #142440; /* Steel Navy — cards e superfícies */
+  --color-navy-700: #233b60; /* Border Blue — bordas e divisores */
+  --color-navy-600: #2e4a75;
+  --color-royal: #2563eb; /* primária */
+  --color-electric: #3b82f6; /* interação */
+  --color-sky: #60a5fa; /* ícones e detalhes */
+  --color-ice: #f1f5ff; /* texto principal */
+  --color-muted: #94a9c9; /* texto secundário */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --animate-fade-in: fade-in 240ms ease-out both;
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-navy-950);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-navy-950);
+    color: var(--color-ice);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-royal) 55%, transparent);
+    color: var(--color-ice);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Grade sutil usada no topo de páginas editoriais */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-navy-700) 35%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-navy-700) 35%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
+  }
+
+  .prose-vero {
+    color: var(--color-ice);
+    line-height: 1.7;
+    font-size: 0.975rem;
+  }
+  .prose-vero > * + * { margin-top: 0.9em; }
+  .prose-vero h2 { font-size: 1.2rem; font-weight: 600; margin-top: 1.6em; letter-spacing: -0.01em; }
+  .prose-vero h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.4em; }
+  .prose-vero p, .prose-vero li { color: color-mix(in oklab, var(--color-ice) 88%, var(--color-muted)); }
+  .prose-vero a { color: var(--color-sky); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-vero ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-vero ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-vero li + li { margin-top: 0.3em; }
+  .prose-vero code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-navy-800);
+    border: 1px solid var(--color-navy-700);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+  .prose-vero pre {
+    background: var(--color-navy-950);
+    border: 1px solid var(--color-navy-700);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    overflow-x: auto;
+  }
+  .prose-vero pre code { border: 0; background: none; padding: 0; }
+  .prose-vero blockquote { border-left: 2px solid var(--color-navy-700); padding-left: 1rem; color: var(--color-muted); }
+  .prose-vero table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .prose-vero th, .prose-vero td { border-bottom: 1px solid var(--color-navy-700); padding: 0.5rem; text-align: left; }
+
+  .field {
+    width: 100%;
+    background: var(--color-navy-950);
+    border: 1px solid var(--color-navy-700);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--color-ice);
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  .field::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
+  .field:focus { outline: none; border-color: var(--color-electric); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-electric) 25%, transparent); }
+  textarea.field { min-height: 6rem; line-height: 1.55; }
+  select.field { appearance: none; background-image: none; }
+}
