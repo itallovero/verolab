@@ -15,3 +15,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - EXP-0001 "AI Racing Game Challenge" pronto para importação como rascunho.
 - Testes SQL (incluindo concorrência) e testes Playwright.
 - Documentação em `docs/`.
+
+## [0.1.1] — 2026-12-10
+
+### Adicionado
+- MASTER inicial vinculado ao e-mail do proprietário, concedido só após confirmação do e-mail e só se não houver MASTER.
+- Banco de produção (Supabase "VERO LABS") criado com as 7 migrations; EXP-0001 importado como rascunho, votação em rascunho.

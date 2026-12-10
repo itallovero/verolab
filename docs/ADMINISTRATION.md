@@ -20,12 +20,19 @@ Acesso apenas para contas com papel em `admin_roles`. Seções:
 
 ## Primeiro MASTER
 
-Por segurança nada concede papel automaticamente. Depois que o proprietário entrar no site uma vez com
-a conta Google escolhida, rode no SQL Editor do projeto Supabase `vero-lab`:
+Por segurança nada concede papel automaticamente a "qualquer primeiro usuário". A migration
+`20261210000007_bootstrap_master.sql` concede MASTER **somente** à conta com o e-mail definido pelo
+proprietário, **somente** depois que o e-mail é confirmado (login Google ou código/link por e-mail) e
+**somente** se ainda não existir nenhum MASTER. Depois disso o gatilho não faz mais nada.
+
+Login do painel: `/entrar` → e-mail do MASTER → código ou link recebido por e-mail (ou "Entrar com
+Google", depois que o Google OAuth estiver configurado). O site não usa senha.
+
+Para trocar ou adicionar um MASTER manualmente (SQL Editor do Supabase):
 
 ```sql
 insert into public.admin_roles (user_id, role, note)
-select id, 'master', 'MASTER inicial' from auth.users where email = '<email-da-conta-master>';
+select id, 'master', 'MASTER adicional' from auth.users where email = '<email>';
 ```
 
 ## Conta de automação (Codex)
