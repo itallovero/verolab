@@ -14,8 +14,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // Utilidades
 // ---------------------------------------------------------------------------
 export class AdminError extends Error {
-  constructor(message: string, readonly details?: unknown) {
+  readonly details?: unknown;
+  constructor(message: string, details?: unknown) {
     super(message);
+    this.details = details;
   }
 }
 

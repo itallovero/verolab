@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VERO LAB
 
-## Getting Started
+**Nós testamos. Você decide.** — Plataforma de experimentos com IA de Itallo Vero.
 
-First, run the development server:
+Experimentos documentados, prompts originais copiáveis, entregas e evidências, votação da comunidade
+(um voto por conta por experimento, garantido no banco), resultados ocultos até o encerramento e ranking
+automático das IAs.
+
+## Stack
+
+| Camada | Tecnologia |
+| --- | --- |
+| Frontend / SSR | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
+| Banco / Auth / Arquivos | Supabase (Postgres com RLS, Auth com Google e e-mail, Storage) |
+| Hospedagem | Vercel (plano gratuito) |
+| Testes | SQL (Postgres 16 local), Playwright |
+
+Orçamento: R$ 0 — tudo roda nos planos gratuitos.
+
+## Começando
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local    # preencha URL e chave PUBLICÁVEL do projeto Supabase vero-lab
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sem Supabase configurado, as páginas públicas mostram estados vazios e o painel fica indisponível.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` / `build` / `start` | Desenvolvimento, build de produção, servidor |
+| `npm run lint` / `typecheck` | ESLint e TypeScript |
+| `npm run test:db` | Sobe um Postgres 16 temporário, aplica as migrations e roda os testes SQL |
+| `npm run test:e2e` | Testes Playwright das páginas públicas |
+| `npm run admin -- help` | CLI de administração assistida (Codex) |
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/(site)        páginas públicas (home, experimentos, prompts, ranking, modelos, institucionais)
+src/app/admin         painel administrativo (protegido por papel no banco)
+src/lib/admin         camada de serviço única usada pelo painel e pelo CLI
+supabase/migrations   schema, funções, RLS, storage e dados de referência
+supabase/tests        testes SQL
+scripts/admin         CLI do Codex
+content/experiments   experimentos em JSON para importação
+docs/                 documentação
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentação
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Arquitetura](docs/ARCHITECTURE.md) · [Banco](docs/DATABASE.md) · [Segurança](docs/SECURITY.md) ·
+[Administração](docs/ADMINISTRATION.md) · [Experimentos](docs/EXPERIMENTS.md) · [Votação](docs/VOTING.md) ·
+[Ranking](docs/RANKING.md) · [Design system](docs/DESIGN-SYSTEM.md) · [Deploy](docs/DEPLOYMENT.md) ·
+[Backup](docs/BACKUP.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Agentes](AGENTS.md)

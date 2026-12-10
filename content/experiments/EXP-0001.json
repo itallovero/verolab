@@ -1,0 +1,71 @@
+{
+  "experiment": {
+    "slug": "ai-racing-game-challenge",
+    "name": "AI Racing Game Challenge",
+    "title": "Qual inteligência artificial criou o melhor jogo de corrida?",
+    "category_slug": "games",
+    "kind": "competition",
+    "stage": "in_progress",
+    "requires_desktop": true,
+    "summary": "Três inteligências artificiais receberam exatamente o mesmo prompt para desenvolver, de maneira independente, o melhor jogo de corrida 3D que fossem capazes de criar, executável diretamente no navegador.",
+    "what_was_tested": "A capacidade de três inteligências artificiais de criar, de forma independente, um jogo de corrida 3D executável diretamente no navegador, a partir do mesmo prompt.",
+    "objective": "Apresentar os jogos produzidos e permitir que a comunidade teste os resultados e determine seu favorito através de uma votação popular.",
+    "methodology": "- Mesmo prompt para todos os participantes.\n- Desenvolvimento independente.\n- Liberdade criativa.\n- Jogos executáveis diretamente no navegador.\n- Publicação gratuita dos resultados.\n- Disponibilização dos códigos-fonte.\n- Vencedor determinado pela comunidade.",
+    "limitations": "Os nomes dos modelos, as funcionalidades e os tempos de desenvolvimento foram informados pelo organizador. Os tempos são aproximados e não medem a qualidade final. Os jogos estão hospedados externamente (GitHub Pages) e podem receber atualizações; o commit exato de cada entrega ainda não foi registrado.",
+    "organizer_note": "Nenhuma nota foi atribuída aos jogos. O vencedor será definido exclusivamente pela votação da comunidade."
+  },
+  "participants": [
+    {
+      "provider": { "name": "OpenAI", "slug": "openai" },
+      "model": { "name": "Codex 6.2 Sol", "slug": "codex-6-2-sol" },
+      "company": "OpenAI",
+      "model_name": "Codex 6.2 Sol",
+      "project_name": "Vértice Atlântico",
+      "dev_time_value": 29,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "features": ["Jogo de corrida 3D", "Garagem", "Seleção de veículos", "Circuito costeiro", "Corridas com adversários", "Modo contra o relógio"],
+      "play_url": "https://itallovero.github.io/codex-vero/",
+      "repo_url": "https://github.com/itallovero/Vertice-Atlantico",
+      "sort_order": 1
+    },
+    {
+      "provider": { "name": "Google", "slug": "google" },
+      "model": { "name": "Gemini Neon", "platform": "Antigravity", "slug": "gemini-neon" },
+      "company": "Google",
+      "model_name": "Gemini Neon",
+      "platform": "Antigravity",
+      "project_name": "Apex Solaris",
+      "dev_time_value": 75,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "features": ["Jogo de corrida 3D", "Seleção de veículos", "Personalização", "Modo drift", "Veículo fantasma", "Corridas competitivas"],
+      "play_url": "https://itallovero.github.io/antigravity-vero/",
+      "repo_url": "https://github.com/itallovero/APEX-SOLARIS",
+      "sort_order": 2
+    },
+    {
+      "provider": { "name": "Anthropic", "slug": "anthropic" },
+      "model": { "name": "Claude Opus 5.5", "slug": "claude-opus-5-5" },
+      "company": "Anthropic",
+      "model_name": "Claude Opus 5.5",
+      "project_name": "Redline Riviera",
+      "dev_time_value": 80,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "features": ["Jogo de corrida 3D", "Três pistas", "Garagem", "Personalização de veículos", "Nitro", "Sistema de progressão", "Diferentes ambientes"],
+      "play_url": "https://itallovero.github.io/claude-vero/",
+      "repo_url": "https://github.com/itallovero/REDLINE-RIVIERA",
+      "sort_order": 3
+    }
+  ],
+  "materials": [],
+  "prompt": {
+    "title": "Prompt original — AI Racing Game Challenge",
+    "slug": "ai-racing-game-challenge-prompt-original",
+    "content": null,
+    "content_file": "EXP-0001.prompt.txt",
+    "format": "text"
+  },
+  "poll": { "create": true, "rules": "Um voto por conta autenticada. O voto não pode ser alterado. Não é obrigatório jogar para votar, mas recomendamos testar os três jogos." }
+}

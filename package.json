@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test:db": "bash scripts/test-db.sh",
     "test:e2e": "playwright test",
-    "admin": "node --experimental-strip-types scripts/admin/cli.ts"
+    "admin": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin/cli.ts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
