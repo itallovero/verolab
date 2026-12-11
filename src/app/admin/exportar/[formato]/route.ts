@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exportAll } from "@/lib/admin/service";
-import { createSessionClient } from "@/lib/supabase/server";
+import { getAdminPanelSession } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/env";
 
 function csvCell(v: unknown): string {
   const s = v == null ? "" : Array.isArray(v) ? v.join("; ") : String(v);
@@ -11,13 +12,11 @@ function csvCell(v: unknown): string {
 
 export async function GET(_req: NextRequest, ctx: RouteContext<"/admin/exportar/[formato]">) {
   const { formato } = await ctx.params;
-  const sb = await createSessionClient();
-  if (!sb) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-  const { data: user } = await sb.auth.getUser();
-  const { data: role } = await sb.rpc("current_admin_role");
-  if (!user.user || !role) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!isSupabaseConfigured) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  const session = await getAdminPanelSession();
+  if (!session) return NextResponse.json({ error: "forbidden" }, { status: 403 });
 
-  const data = await exportAll(sb);
+  const data = await exportAll(session.sb);
   const stamp = new Date().toISOString().slice(0, 10);
   const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 

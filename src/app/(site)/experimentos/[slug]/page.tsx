@@ -15,7 +15,7 @@ import { EntityViewTracker } from "@/components/site/tracker";
 import { Markdown } from "@/components/ui/markdown";
 import { Badge, Container, DefinitionList, Eyebrow } from "@/components/ui/primitives";
 import { ShareButton } from "@/components/ui/share-button";
-import { getCurrentUser } from "@/lib/auth";
+import { getAdminPanelSession, getCurrentUser } from "@/lib/auth";
 import { getExperimentBySlug, getPollResults } from "@/lib/data/experiments";
 import { KIND_LABEL, STAGE_LABEL, formatDate, seededShuffle } from "@/lib/format";
 import type { PollResults } from "@/lib/types";
@@ -52,14 +52,8 @@ function Section({ id, title, eyebrow, children }: { id: string; title: string; 
 export default async function ExperimentPage({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | undefined>> }) {
   const { slug } = await params;
   const sp = await searchParams;
-  // Pré-visualização de rascunho: somente para a equipe (papel verificado no banco).
-  let previewClient = null;
-  if (sp.previa === "1") {
-    const session = await getCurrentUser();
-    const { data: role } = session ? await session.sb.rpc("current_admin_role") : { data: null };
-    if (session && role) previewClient = session.sb;
-  }
-  const data = await getExperimentBySlug(slug, previewClient);
+  const preview = sp.previa === "1" ? await getAdminPanelSession() : null;
+  const data = await getExperimentBySlug(slug, preview?.sb ?? null);
   if (!data) notFound();
   const { experiment: e, participants, materials, prompts, poll, changelog, related } = data;
 
@@ -112,7 +106,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
 
   return (
     <>
-      {previewClient ? (
+      {preview ? (
         <div className="border-b border-warning/30 bg-warning/10 py-2 text-center text-sm text-amber-200">
           Pré-visualização administrativa · status: {e.status}. Rascunhos não são visíveis ao público.
         </div>

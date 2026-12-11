@@ -2,7 +2,7 @@
 
 ## Painel (`/admin`)
 
-Acesso apenas para contas com papel em `admin_roles`. Seções:
+Acesso reservado à conta com o e-mail confirmado definido para o proprietário e papel `master` em `admin_roles`. Seções:
 
 | Seção | Função |
 | --- | --- |

@@ -15,16 +15,19 @@ export const getCurrentUser = cache(async (): Promise<{ user: User; sb: Supabase
   return { user: data.user, sb };
 });
 
-/**
- * Exige papel administrativo. O papel vem de public.admin_roles (via RPC current_admin_role),
- * nunca de metadados editáveis pelo usuário. Toda escrita é novamente validada por RLS no banco.
- */
-export const requireStaff = cache(async (): Promise<{ user: User; sb: SupabaseClient; role: AdminRole }> => {
+/** O banco verifica o e-mail confirmado e o papel MASTER da sessão. */
+export const getAdminPanelSession = cache(async () => {
   const session = await getCurrentUser();
-  if (!session) redirect("/entrar?next=/admin");
-  const { data: role } = await session.sb.rpc("current_admin_role");
-  if (!role) redirect("/sem-acesso");
-  return { ...session, role: role as AdminRole };
+  if (!session) return null;
+  const { data } = await session.sb.rpc("has_admin_panel_access");
+  return data === true ? { ...session, role: "master" as const } : null;
+});
+
+export const requireStaff = cache(async (): Promise<{ user: User; sb: SupabaseClient; role: AdminRole }> => {
+  if (!(await getCurrentUser())) redirect("/entrar?next=/admin");
+  const session = await getAdminPanelSession();
+  if (!session) redirect("/sem-acesso");
+  return session;
 });
 
 export function canEditContent(role: AdminRole) {

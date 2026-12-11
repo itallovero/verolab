@@ -9,7 +9,7 @@ export default function NoAccess() {
     <Container className="max-w-md py-24 text-center">
       <p className="font-mono text-sm text-sky">403</p>
       <h1 className="mt-3 text-2xl font-semibold text-ice">Acesso restrito</h1>
-      <p className="mt-2 text-sm text-muted">Sua conta não possui permissão administrativa. O acesso é concedido apenas pelo proprietário da plataforma.</p>
+      <p className="mt-2 text-sm text-muted">O painel é reservado à conta confirmada do proprietário.</p>
       <Link href="/" className={buttonClass("primary", "md", "mt-6")}>Voltar ao início</Link>
     </Container>
   );

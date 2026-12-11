@@ -1,7 +1,7 @@
 "use server";
 /**
  * Server Actions do painel administrativo. Cada ação:
- *  1. valida a sessão e o papel (requireStaff → getUser + current_admin_role);
+ *  1. valida a sessão e o acesso ao painel (requireStaff → getUser + has_admin_panel_access);
  *  2. chama a camada única de serviço (src/lib/admin/service.ts), a mesma usada pelo Codex;
  *  3. o banco aplica RLS, triggers de integridade e auditoria.
  */

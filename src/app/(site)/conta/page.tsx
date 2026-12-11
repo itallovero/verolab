@@ -5,7 +5,7 @@ import { LogOut, ShieldCheck } from "lucide-react";
 import { DeletionForm, DisplayNameForm } from "@/components/site/account-forms";
 import { buttonClass } from "@/components/ui/button";
 import { Badge, Card, Container, EmptyState, Eyebrow } from "@/components/ui/primitives";
-import { getCurrentUser } from "@/lib/auth";
+import { getAdminPanelSession, getCurrentUser } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -15,11 +15,11 @@ export default async function AccountPage() {
   const session = await getCurrentUser();
   if (!session) redirect("/entrar?next=/conta");
   const { sb, user } = session;
-  const [{ data: profile }, { data: votes }, { data: deletion }, { data: role }] = await Promise.all([
+  const [{ data: profile }, { data: votes }, { data: deletion }, admin] = await Promise.all([
     sb.from("profiles").select("display_name, created_at").eq("id", user.id).maybeSingle(),
     sb.from("votes").select("id, created_at, status, poll_id, participant_id").order("created_at", { ascending: false }),
     sb.from("data_deletion_requests").select("id, status").in("status", ["pending", "processing"]).maybeSingle(),
-    sb.rpc("current_admin_role"),
+    getAdminPanelSession(),
   ]);
 
   // Detalhes dos votos (experimento e participante) — dados públicos
@@ -47,9 +47,9 @@ export default async function AccountPage() {
           <div><dt className="text-xs text-muted">Conta criada em</dt><dd className="text-ice">{formatDateTime(profile?.created_at ?? user.created_at)}</dd></div>
         </dl>
         <DisplayNameForm current={profile?.display_name ?? ""} />
-        {role && (
+        {admin && (
           <p className="flex items-center gap-2 text-sm text-muted">
-            <ShieldCheck size={15} className="text-sky" aria-hidden /> Acesso administrativo: <Badge tone="blue">{String(role)}</Badge>
+            <ShieldCheck size={15} className="text-sky" aria-hidden /> Acesso administrativo: <Badge tone="blue">{admin.role}</Badge>
             <Link href="/admin" className="text-sky underline">Abrir painel</Link>
           </p>
         )}
