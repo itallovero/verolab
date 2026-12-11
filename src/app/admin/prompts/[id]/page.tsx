@@ -55,7 +55,7 @@ export default async function EditPrompt({ params }: { params: Promise<{ id: str
               <TextArea label="Descrição" name="description" defaultValue={p.description} rows={2} />
             </div>
             <fieldset><legend className="mb-2 text-[13px] font-medium text-ice">Modelos relacionados</legend>
-              <div className="grid gap-2 sm:grid-cols-3">{(models.data ?? []).map((m) => <Checkbox key={m.id} name="model_ids" label={`${m.name}${m.version ? ` ${m.version}` : ""}`} defaultChecked={linked.has(m.id)} />)}</div>
+              <div className="grid gap-2 sm:grid-cols-3">{(models.data ?? []).map((m) => <Checkbox key={m.id} name="model_ids" value={m.id} label={`${m.name}${m.version ? ` ${m.version}` : ""}`} defaultChecked={linked.has(m.id)} />)}</div>
             </fieldset>
           </ActionForm>
         </Panel>

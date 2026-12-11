@@ -144,7 +144,7 @@ export const getExperimentBySlug = cache(async (slug: string, previewClient?: Su
       .eq("experiment_id", experiment.id).order("sort_order"),
     sb.from("experiment_materials").select("*").eq("experiment_id", experiment.id).in("status", previewClient ? ["published", "draft"] : ["published"]).order("sort_order"),
     sb.from("experiment_prompts")
-      .select("role, version:prompt_versions(id, prompt_id, version, content, format, sha256, change_note, source_filename, created_at, prompt:prompts(id, code, slug, title, description, status))")
+      .select("role, version:prompt_versions(id, prompt_id, version, content, format, sha256, change_note, source_filename, created_at, prompt:prompts!prompt_versions_prompt_id_fkey(id, code, slug, title, description, status))")
       .eq("experiment_id", experiment.id),
     (previewClient
       ? sb.from("polls").select("*, poll_options(participant_id)").eq("experiment_id", experiment.id)

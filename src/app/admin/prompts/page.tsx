@@ -11,7 +11,7 @@ export const metadata = { title: "Prompts" };
 
 export default async function AdminPrompts() {
   const { sb } = await requireStaff();
-  const { data } = await sb.from("prompts").select("id, code, slug, title, status, updated_at, prompt_versions(count)").order("code", { ascending: false });
+  const { data } = await sb.from("prompts").select("id, code, slug, title, status, updated_at, prompt_versions!prompt_versions_prompt_id_fkey(count)").order("code", { ascending: false });
   const rows = (data ?? []) as unknown as { id: string; code: string; title: string; status: PublicationStatus; updated_at: string; prompt_versions: { count: number }[] }[];
   return (
     <>

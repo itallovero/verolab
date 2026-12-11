@@ -38,8 +38,8 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
     sb.from("ai_models").select("id, name, version, provider:ai_providers(name)").order("name"),
     sb.from("experiment_participants").select("*").eq("experiment_id", id).order("sort_order"),
     sb.from("experiment_materials").select("*").eq("experiment_id", id).order("created_at"),
-    sb.from("experiment_prompts").select("role, prompt_version_id, version:prompt_versions(version, sha256, prompt:prompts(id, code, title, status))").eq("experiment_id", id),
-    sb.from("prompt_versions").select("id, version, prompt:prompts(code, title)").order("created_at", { ascending: false }).limit(200),
+    sb.from("experiment_prompts").select("role, prompt_version_id, version:prompt_versions(version, sha256, prompt:prompts!prompt_versions_prompt_id_fkey(id, code, title, status))").eq("experiment_id", id),
+    sb.from("prompt_versions").select("id, version, prompt:prompts!prompt_versions_prompt_id_fkey(code, title)").order("created_at", { ascending: false }).limit(200),
     sb.from("polls").select("*, poll_options(participant_id)").eq("experiment_id", id).maybeSingle(),
     sb.from("admin_audit_logs").select("*").or(`entity_id.eq.${id},changes->experiment_id->>to.eq.${id}`).order("created_at", { ascending: false }).limit(30),
     sb.from("experiment_changelog").select("*").eq("experiment_id", id).order("created_at", { ascending: false }),
@@ -307,7 +307,7 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
                   <ActionForm action={pollOptionsAction} submitLabel="Salvar participantes da votação">
                     <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} />
                     <div className="grid gap-2 sm:grid-cols-2">
-                      {participants.map((p) => <Checkbox key={p.id} name="participant_ids" label={partLabel(p)} defaultChecked={poll.poll_options.some((o) => o.participant_id === p.id)} />)}
+                      {participants.map((p) => <Checkbox key={p.id} name="participant_ids" value={p.id} label={partLabel(p)} defaultChecked={poll.poll_options.some((o) => o.participant_id === p.id)} />)}
                     </div>
                   </ActionForm>
                 </div>

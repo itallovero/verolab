@@ -44,10 +44,10 @@ export function Select({ label, hint, name, defaultValue, options, required, cla
   );
 }
 
-export function Checkbox({ label, name, defaultChecked }: { label: string; name: string; defaultChecked?: boolean }) {
+export function Checkbox({ label, name, value, defaultChecked }: { label: string; name: string; value?: string; defaultChecked?: boolean }) {
   return (
     <label className="flex items-center gap-2 text-sm text-ice">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="h-4 w-4 accent-[#3B82F6]" /> {label}
+      <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="h-4 w-4 accent-[#3B82F6]" /> {label}
     </label>
   );
 }
