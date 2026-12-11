@@ -8,7 +8,7 @@
  * Uso: npm run admin -- <comando> [args]
  *   validate <arquivo.json>                  Valida o arquivo de importação (offline, sem banco)
  *   whoami                                   Conta e papel autenticados
- *   import <arquivo.json>                    Importa/atualiza experimento como RASCUNHO (idempotente)
+ *   import <arquivo.json> [--update-draft]   Importa o rascunho; a opção atualiza dados de um rascunho existente
  *   status <EXP-0001>                        Resumo e pendências do experimento
  *   check-links <EXP-0001>                   Verifica se os links do experimento respondem
  *   publish <EXP-0001>                       Publica (somente com autorização do proprietário)
@@ -97,7 +97,7 @@ async function main() {
         const pf = resolve(dirname(file), json.prompt.content_file);
         if (existsSync(pf)) json.prompt.content = readFileSync(pf, "utf8");
       }
-      const report = await svc.importExperiment(sb, json);
+      const report = await svc.importExperiment(sb, json, { updateDraft: args.includes("--update-draft") });
       console.log(`\n${report.experiment.code} — ${report.experiment.created ? "criado" : "já existente"}`);
       report.created.forEach((x) => console.log(`  + ${x}`));
       report.skipped.forEach((x) => console.log(`  = ${x}`));

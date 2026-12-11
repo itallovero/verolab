@@ -5,9 +5,12 @@ import { PollBadge } from "@/components/experiments/poll-badge";
 import { Badge } from "@/components/ui/primitives";
 import { buttonClass } from "@/components/ui/button";
 import type { ExperimentCardData } from "@/lib/data/experiments";
+import { getExperimentEditorial } from "@/lib/data/experiment-editorial";
 import { KIND_LABEL, STAGE_LABEL, formatDate } from "@/lib/format";
 
 export function FeaturedExperiment({ item }: { item: ExperimentCardData }) {
+  const editorial = getExperimentEditorial(item.code);
+  const href = `/experimentos/${item.slug}`;
   return (
     <article className="overflow-hidden rounded-xl border border-navy-700 bg-navy-900/70">
       <div className="grid lg:grid-cols-[1.25fr_1fr]">
@@ -25,10 +28,10 @@ export function FeaturedExperiment({ item }: { item: ExperimentCardData }) {
           </div>
           <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-ice sm:text-[28px]">
             <Link href={`/experimentos/${item.slug}`} className="hover:underline hover:decoration-navy-600 hover:underline-offset-4">
-              {item.title}
+              {editorial?.featuredTitle ?? item.title}
             </Link>
           </h3>
-          {item.summary && <p className="mt-3 text-[15px] leading-relaxed text-muted">{item.summary}</p>}
+          {(editorial || item.summary) && <p className="mt-3 text-[15px] leading-relaxed text-muted">{editorial?.featuredDescription ?? item.summary}</p>}
 
           {item.participants.length > 0 && (
             <div className="mt-6">
@@ -56,9 +59,13 @@ export function FeaturedExperiment({ item }: { item: ExperimentCardData }) {
           </dl>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href={`/experimentos/${item.slug}`} className={buttonClass("primary", "md")}>
-              Acessar experimento <ArrowRight size={16} aria-hidden />
+            <Link href={editorial ? `${href}#participantes` : href} className={buttonClass("primary", "md")}>
+              {editorial ? "Testar os jogos" : "Acessar experimento"} <ArrowRight size={16} aria-hidden />
             </Link>
+            {editorial && <>
+              <Link href={href} className={buttonClass("secondary", "md")}>Conhecer o experimento</Link>
+              <Link href={`${href}#prompt`} className="text-sm text-sky hover:underline">Prompt original</Link>
+            </>}
             <PollBadge poll={item.poll} />
           </div>
           {item.requires_desktop && (

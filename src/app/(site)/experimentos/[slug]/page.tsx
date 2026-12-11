@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { ArrowLeft, CalendarDays, Clock, History, Monitor, Users } from "lucide-react";
 import { ExperimentCard } from "@/components/experiments/experiment-card";
 import { ExperimentCover } from "@/components/experiments/cover";
+import { DevelopmentTimes } from "@/components/experiments/development-times";
 import { MaterialList } from "@/components/experiments/material-list";
 import { ParticipantCard } from "@/components/experiments/participant-card";
 import { PollBadge } from "@/components/experiments/poll-badge";
@@ -17,6 +18,7 @@ import { Badge, Container, DefinitionList, Eyebrow } from "@/components/ui/primi
 import { ShareButton } from "@/components/ui/share-button";
 import { getAdminPanelSession, getCurrentUser } from "@/lib/auth";
 import { getExperimentBySlug, getPollResults } from "@/lib/data/experiments";
+import { getExperimentEditorial } from "@/lib/data/experiment-editorial";
 import { KIND_LABEL, STAGE_LABEL, formatDate, seededShuffle } from "@/lib/format";
 import type { PollResults } from "@/lib/types";
 
@@ -29,13 +31,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const data = await getExperimentBySlug(slug);
   if (!data) return { title: "Experimento não encontrado", robots: { index: false } };
   const e = data.experiment;
-  const description = e.summary ?? e.description?.slice(0, 180) ?? undefined;
+  const editorial = getExperimentEditorial(e.code);
+  const title = editorial?.seoTitle ?? `${e.code} · ${e.title}`;
+  const shareTitle = editorial?.seoTitle ?? `${e.title} — ${e.code}`;
+  const description = editorial?.seoDescription ?? e.summary ?? e.description?.slice(0, 180) ?? undefined;
   return {
-    title: `${e.code} · ${e.title}`,
+    title: editorial ? { absolute: title } : title,
     description,
     alternates: { canonical: `/experimentos/${e.slug}` },
-    openGraph: { type: "article", title: `${e.title} — ${e.code}`, description, ...(e.cover_url ? { images: [e.cover_url] } : {}) },
-    twitter: { card: "summary_large_image", title: `${e.title} — ${e.code}`, description },
+    openGraph: { type: "article", url: `/experimentos/${e.slug}`, title: shareTitle, description, ...(e.cover_url ? { images: [{ url: e.cover_url, alt: e.cover_alt ?? e.title }] } : {}) },
+    twitter: { card: "summary_large_image", title: shareTitle, description, ...(e.cover_url ? { images: [e.cover_url] } : {}) },
   };
 }
 
@@ -56,6 +61,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const data = await getExperimentBySlug(slug, preview?.sb ?? null);
   if (!data) notFound();
   const { experiment: e, participants, materials, prompts, poll, changelog, related } = data;
+  const editorial = getExperimentEditorial(e.code);
 
   // Ordem aleatória estável por visitante (semente de sessão) — nenhum participante recebe posição privilegiada.
   const seed = (await cookies()).get("vl_seed")?.value ?? crypto.randomUUID();
@@ -96,12 +102,12 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const hasMethod = Boolean(e.methodology || e.rules || e.limitations || methodItems.some((i) => i.value));
 
   const nav = [
+    participants.length > 0 && ["participantes", editorial ? "Jogos" : "Participantes"],
+    prompts.length > 0 && ["prompt", "Prompt"],
+    (poll || editorial) && ["votacao", "Votação"],
     context && ["contexto", "Contexto"],
     hasMethod && ["metodologia", "Metodologia"],
-    participants.length > 0 && ["participantes", "Participantes"],
-    prompts.length > 0 && ["prompt", "Prompt"],
     general.length > 0 && ["materiais", "Materiais"],
-    poll && ["votacao", "Votação"],
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -136,6 +142,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
               {participants.length > 0 && <li className="flex items-center gap-1.5"><Users size={15} aria-hidden /> {participants.length} participantes</li>}
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              {editorial && participants.length > 0 && <a href="#participantes" className="rounded-md bg-royal px-4 py-2 text-sm font-medium text-white hover:bg-electric">Testar os jogos</a>}
               <ShareButton url={`/experimentos/${e.slug}`} title={e.title} entity={{ type: "experiment", id: e.id }} />
               {poll && <a href="#votacao" className="text-sm text-sky hover:underline"><PollBadge poll={poll} /></a>}
             </div>
@@ -157,6 +164,70 @@ export default async function ExperimentPage({ params, searchParams }: { params:
       </div>
 
       <Container className="max-w-5xl">
+        {participants.length > 0 && (
+          <Section id="participantes" title={editorial ? "Jogos do desafio" : "Resultados individuais"}>
+            {e.requires_desktop && (
+              <p className="mb-5 flex items-start gap-2 rounded-md border border-navy-700 bg-navy-900/60 p-3 text-sm text-muted">
+                <Monitor size={16} className="mt-0.5 shrink-0 text-sky" aria-hidden />
+                Alguns projetos podem exigir teclado ou computador. Use &quot;Copiar link&quot; para testar depois em um computador.
+              </p>
+            )}
+            <div className={`grid gap-4 ${ordered.length >= 3 ? "lg:grid-cols-3" : ""} ${ordered.length >= 2 ? "sm:grid-cols-2" : ""}`}>
+              {ordered.map((p) => <ParticipantCard key={p.id} p={p} materials={byParticipant(p.id)} game={Boolean(editorial)} />)}
+            </div>
+            {editorial && <DevelopmentTimes participants={ordered} />}
+          </Section>
+        )}
+
+        {prompts.length > 0 && (
+          <Section id="prompt" title={prompts.length > 1 ? "Prompts utilizados" : "Prompt original"}>
+            <div className="space-y-6">
+              {prompts.map((lp) => (
+                <div key={lp.version.id}>
+                  <PromptBlock promptId={lp.prompt.id} slug={lp.prompt.slug} code={lp.prompt.code} version={lp.version.version}
+                    content={lp.version.content} sha256={lp.version.sha256} format={lp.version.format} title={lp.prompt.title} />
+                  <p className="mt-2 text-xs text-muted">
+                    Versão efetivamente utilizada neste experimento: v{lp.version.version}.
+                    {lp.totalVersions > 1 && <> Existem {lp.totalVersions} versões — <Link className="text-sky underline underline-offset-2" href={`/prompts/${lp.prompt.slug}#historico`}>ver histórico</Link>.</>}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {(poll || editorial) && (
+          <Section id="votacao" title={editorial ? e.title : "Votação popular"} eyebrow="Votação popular">
+            {editorial && <p className="mb-4 text-sm text-muted">{editorial.pollDescription}</p>}
+            <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+              {poll ? <VotePanel
+                pollId={poll.id} slug={e.slug} state={state} options={voteOptions} loggedIn={loggedIn}
+                existingVote={myVote} opensAt={poll.opens_at} closesAt={poll.closes_at}
+                preselect={sp.voto ?? null} rules={poll.rules}
+              /> : (
+                <p className="rounded-lg border border-navy-700 bg-navy-900/70 p-5 text-sm text-muted">
+                  A votação deste experimento ainda está em preparação.
+                </p>
+              )}
+              <div className="space-y-4">
+                {results?.visible ? (
+                  <ResultsPanel results={results} participants={participants} />
+                ) : (
+                  <div className="rounded-lg border border-navy-700 bg-navy-900/70 p-5 text-sm text-muted">
+                    <p className="font-medium text-ice">Resultados ocultos até o encerramento</p>
+                    <p className="mt-1">Para não influenciar a decisão, nenhuma parcial é divulgada enquanto a votação estiver aberta.</p>
+                  </div>
+                )}
+                <ul className="space-y-1.5 text-xs text-muted">
+                  <li>• Um voto por conta autenticada, por experimento. O voto não pode ser alterado.</li>
+                  <li>• Não é obrigatório testar os projetos para votar, mas recomendamos uma avaliação responsável.</li>
+                  <li>• Datas em horário de Recife (UTC−3). <Link href="/metodologia" className="text-sky underline underline-offset-2">Regras completas</Link>.</li>
+                </ul>
+              </div>
+            </div>
+          </Section>
+        )}
+
         {e.description && (
           <section className="py-10"><Markdown>{e.description}</Markdown></section>
         )}
@@ -191,67 +262,9 @@ export default async function ExperimentPage({ params, searchParams }: { params:
           </Section>
         )}
 
-        {participants.length > 0 && (
-          <Section id="participantes" title="Resultados individuais" eyebrow={`${participants.length} participantes · ordem aleatória`}>
-            {e.requires_desktop && (
-              <p className="mb-5 flex items-start gap-2 rounded-md border border-navy-700 bg-navy-900/60 p-3 text-sm text-muted">
-                <Monitor size={16} className="mt-0.5 shrink-0 text-sky" aria-hidden />
-                Alguns projetos podem exigir teclado ou computador. Use &quot;Copiar link&quot; para testar depois em um computador.
-              </p>
-            )}
-            <div className={`grid gap-4 ${ordered.length >= 3 ? "lg:grid-cols-3" : ""} ${ordered.length >= 2 ? "sm:grid-cols-2" : ""}`}>
-              {ordered.map((p, i) => <ParticipantCard key={p.id} p={p} index={i} materials={byParticipant(p.id)} />)}
-            </div>
-          </Section>
-        )}
-
-        {prompts.length > 0 && (
-          <Section id="prompt" title={prompts.length > 1 ? "Prompts utilizados" : "Prompt original"}>
-            <div className="space-y-6">
-              {prompts.map((lp) => (
-                <div key={lp.version.id}>
-                  <PromptBlock promptId={lp.prompt.id} slug={lp.prompt.slug} code={lp.prompt.code} version={lp.version.version}
-                    content={lp.version.content} sha256={lp.version.sha256} format={lp.version.format} title={lp.prompt.title} />
-                  <p className="mt-2 text-xs text-muted">
-                    Versão efetivamente utilizada neste experimento: v{lp.version.version}.
-                    {lp.totalVersions > 1 && <> Existem {lp.totalVersions} versões — <Link className="text-sky underline underline-offset-2" href={`/prompts/${lp.prompt.slug}#historico`}>ver histórico</Link>.</>}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Section>
-        )}
-
         {general.length > 0 && (
           <Section id="materiais" title="Materiais e evidências">
             <MaterialList materials={general} />
-          </Section>
-        )}
-
-        {poll && (
-          <Section id="votacao" title="Votação popular" eyebrow="A comunidade decide">
-            <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-              <VotePanel
-                pollId={poll.id} slug={e.slug} state={state} options={voteOptions} loggedIn={loggedIn}
-                existingVote={myVote} opensAt={poll.opens_at} closesAt={poll.closes_at}
-                preselect={sp.voto ?? null} rules={poll.rules}
-              />
-              <div className="space-y-4">
-                {results?.visible ? (
-                  <ResultsPanel results={results} participants={participants} />
-                ) : (
-                  <div className="rounded-lg border border-navy-700 bg-navy-900/70 p-5 text-sm text-muted">
-                    <p className="font-medium text-ice">Resultados ocultos até o encerramento</p>
-                    <p className="mt-1">Para não influenciar a decisão, nenhuma parcial é divulgada enquanto a votação estiver aberta.</p>
-                  </div>
-                )}
-                <ul className="space-y-1.5 text-xs text-muted">
-                  <li>• Um voto por conta autenticada, por experimento. O voto não pode ser alterado.</li>
-                  <li>• Não é obrigatório testar os projetos para votar, mas recomendamos uma avaliação responsável.</li>
-                  <li>• Datas em horário de Recife (UTC−3). <Link href="/metodologia" className="text-sky underline underline-offset-2">Regras completas</Link>.</li>
-                </ul>
-              </div>
-            </div>
           </Section>
         )}
 

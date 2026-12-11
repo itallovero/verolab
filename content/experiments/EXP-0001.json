@@ -5,33 +5,93 @@
     "title": "Qual inteligência artificial criou o melhor jogo de corrida?",
     "category_slug": "games",
     "kind": "competition",
-    "stage": "in_progress",
+    "stage": "completed",
     "requires_desktop": true,
-    "summary": "Três inteligências artificiais receberam exatamente o mesmo prompt para desenvolver, de maneira independente, o melhor jogo de corrida 3D que fossem capazes de criar, executável diretamente no navegador.",
-    "what_was_tested": "A capacidade de três inteligências artificiais de criar, de forma independente, um jogo de corrida 3D executável diretamente no navegador, a partir do mesmo prompt.",
-    "objective": "Apresentar os jogos produzidos e permitir que a comunidade teste os resultados e determine seu favorito através de uma votação popular.",
-    "methodology": "- Mesmo prompt para todos os participantes.\n- Desenvolvimento independente.\n- Liberdade criativa.\n- Jogos executáveis diretamente no navegador.\n- Publicação gratuita dos resultados.\n- Disponibilização dos códigos-fonte.\n- Vencedor determinado pela comunidade.",
-    "limitations": "Os nomes dos modelos, as funcionalidades e os tempos de desenvolvimento foram informados pelo organizador. Os tempos são aproximados e não medem a qualidade final. Os jogos estão hospedados externamente (GitHub Pages) e podem receber atualizações; o commit exato de cada entrega ainda não foi registrado.",
-    "organizer_note": "Nenhuma nota foi atribuída aos jogos. O vencedor será definido exclusivamente pela votação da comunidade."
+    "summary": "Três inteligências artificiais receberam exatamente o mesmo prompt para desenvolver o melhor jogo de corrida 3D que fossem capazes de criar. Três resultados completamente diferentes. Teste gratuitamente os jogos, explore os códigos-fonte e vote no seu favorito.",
+    "what_was_tested": "Desenvolvimento de jogos com IA: três entregas independentes de corrida 3D para navegador, produzidas com o mesmo prompt.",
+    "objective": "Avaliar, através de um desafio prático, a capacidade de diferentes inteligências artificiais de desenvolver jogos de corrida 3D.\n\nObservar diferenças relacionadas a:\n\n- Qualidade gráfica.\n- Física dos veículos.\n- Jogabilidade.\n- Funcionalidades.\n- Design de interface.\n- Originalidade.\n- Desempenho.\n- Estabilidade.\n- Experiência do usuário.\n- Tempo necessário para desenvolvimento.\n\nO vencedor será determinado exclusivamente pela votação da comunidade, e não por uma avaliação subjetiva do organizador.",
+    "methodology": "- Mesmo prompt para os três participantes.\n- Desenvolvimento independente, sem acesso às entregas concorrentes durante o desafio.\n- Liberdade para as decisões técnicas e criativas.\n- Jogos para navegador, com acesso gratuito e repositórios públicos no GitHub.\n- Tempos aproximados registrados pelo organizador.",
+    "limitations": "Os nomes e as versões dos modelos e os tempos de desenvolvimento foram informados pelo organizador. Os tempos são aproximados e não medem a qualidade dos jogos. A comparação descreve este desafio e suas condições. Não foram medidos FPS, consumo de recursos ou estabilidade de forma comparável. Os jogos podem receber atualizações após a entrega.",
+    "organizer_note": "Experimento oficial do VERO LAB, por Itallo Vero. O resultado será definido pela votação da comunidade.",
+    "description": "Até onde uma inteligência artificial consegue chegar quando recebe liberdade criativa para desenvolver um jogo de corrida do zero?\n\nNeste experimento, colocamos três inteligências artificiais em uma competição de desenvolvimento de jogos: Codex 6.2 Sol, Gemini Neon e Claude Opus 5.5.\n\nTodas receberam exatamente o mesmo prompt e foram responsáveis pelo desenvolvimento independente dos seus respectivos projetos.\n\nO objetivo era criar um jogo de corrida 3D funcional, visualmente interessante e executável diretamente pelo navegador, sem orçamento financeiro adicional.\n\nOs três projetos foram disponibilizados gratuitamente através do GitHub Pages, juntamente com seus respectivos repositórios de código-fonte.\n\nNão existe um vencedor previamente determinado pelo organizador.\n\nVocê pode acessar os três jogos, testar suas funcionalidades, consultar os códigos e decidir qual inteligência artificial apresentou o melhor resultado.\n\nAqui, nós testamos. Você decide.",
+    "budget_label": "R$ 0 de orçamento financeiro adicional",
+    "tools": "Codex e Antigravity. Os nomes dos modelos foram fornecidos pelo organizador.",
+    "cover_url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/capa.jpg",
+    "cover_alt": "EXP-0001, AI Racing Game Challenge. Cenas de corrida de Vértice Atlântico, Apex Solaris e Redline Riviera, com os nomes dos respectivos competidores.",
+    "conditions": "**Subcategoria** Desenvolvimento de jogos com IA\n\n**Idioma** Português brasileiro\n\n**Tags** Inteligência artificial, Desenvolvimento de jogos, Games, Programação, Codex, Gemini, Claude, Antigravity, Jogos 3D, Competição de IAs e GitHub."
   },
   "participants": [
     {
-      "provider": { "name": "OpenAI", "slug": "openai" },
-      "model": { "name": "Codex 6.2 Sol", "slug": "codex-6-2-sol" },
+      "provider": {
+        "name": "OpenAI",
+        "slug": "openai"
+      },
+      "model": {
+        "name": "Codex 6.2 Sol",
+        "slug": "codex-6-2-sol"
+      },
       "company": "OpenAI",
       "model_name": "Codex 6.2 Sol",
       "project_name": "Vértice Atlântico",
       "dev_time_value": 29,
       "dev_time_unit": "minutes",
       "dev_time_approximate": true,
-      "features": ["Jogo de corrida 3D", "Garagem", "Seleção de veículos", "Circuito costeiro", "Corridas com adversários", "Modo contra o relógio"],
+      "features": [
+        "Corrida 3D",
+        "Menu principal",
+        "Garagem e seleção de veículos",
+        "Circuito costeiro",
+        "Corridas com adversários",
+        "Modo contra o relógio",
+        "Interface de corrida"
+      ],
       "play_url": "https://itallovero.github.io/codex-vero/",
       "repo_url": "https://github.com/itallovero/Vertice-Atlantico",
-      "sort_order": 1
+      "sort_order": 1,
+      "platform": "Codex",
+      "description": "Vértice Atlântico é um jogo de corrida 3D com menu principal, garagem para seleção de veículos e um circuito em uma região costeira.",
+      "notes": "O GitHub Pages retornou 404 na verificação. A versão reproduzida localmente funcionou com teclado e exibiu controles de toque no celular emulado. As capturas vieram dessa reprodução.",
+      "commit_sha": "03a566ca3e487e349d5c14bdaaad8ef6db8b09d9",
+      "materials": [
+        {
+          "title": "Menu principal",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/vertice-menu.webp",
+          "description": "Menu principal de Vértice Atlântico. Reprodução local do código publicado pelo organizador.",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "title": "Garagem e veículos",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/vertice-garagem.webp",
+          "description": "Garagem e veículos de Vértice Atlântico. Reprodução local do código publicado pelo organizador.",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        },
+        {
+          "title": "Largada na Costa Brava",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/vertice-gameplay.webp",
+          "description": "Largada na Costa Brava de Vértice Atlântico. Reprodução local do código publicado pelo organizador.",
+          "mime_type": "image/webp",
+          "sort_order": 2,
+          "status": "published"
+        }
+      ]
     },
     {
-      "provider": { "name": "Google", "slug": "google" },
-      "model": { "name": "Gemini Neon", "platform": "Antigravity", "slug": "gemini-neon" },
+      "provider": {
+        "name": "Google",
+        "slug": "google"
+      },
+      "model": {
+        "name": "Gemini Neon",
+        "platform": "Antigravity",
+        "slug": "gemini-neon"
+      },
       "company": "Google",
       "model_name": "Gemini Neon",
       "platform": "Antigravity",
@@ -39,33 +99,131 @@
       "dev_time_value": 75,
       "dev_time_unit": "minutes",
       "dev_time_approximate": true,
-      "features": ["Jogo de corrida 3D", "Seleção de veículos", "Personalização", "Modo drift", "Veículo fantasma", "Corridas competitivas"],
-      "play_url": "https://itallovero.github.io/antigravity-vero/",
+      "features": [
+        "Corrida 3D",
+        "Menu principal",
+        "Garagem e seleção de veículos",
+        "Personalização de veículos",
+        "Carro fantasma",
+        "Modo drift e pontuação de drift",
+        "Corridas competitivas",
+        "Interface de corrida"
+      ],
+      "play_url": "https://itallovero.github.io/APEX-SOLARIS/",
       "repo_url": "https://github.com/itallovero/APEX-SOLARIS",
-      "sort_order": 2
+      "sort_order": 2,
+      "description": "Apex Solaris é um jogo de corrida 3D com personalização de veículos, modalidades de corrida, carro fantasma e um modo dedicado ao drift.",
+      "notes": "O menu abriu em um celular emulado. Para jogar, use um computador com teclado ou gamepad.",
+      "commit_sha": "116dee7dd31f7584f48fc1de19b263455952644d",
+      "materials": [
+        {
+          "title": "Menu principal",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/apex-menu.webp",
+          "description": "Menu principal de Apex Solaris. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "title": "Garagem e pintura",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/apex-garagem.webp",
+          "description": "Garagem e pintura de Apex Solaris. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        },
+        {
+          "title": "Largada do Grande Prêmio",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/apex-gameplay.webp",
+          "description": "Largada do Grande Prêmio de Apex Solaris. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 2,
+          "status": "published"
+        }
+      ]
     },
     {
-      "provider": { "name": "Anthropic", "slug": "anthropic" },
-      "model": { "name": "Claude Opus 5.5", "slug": "claude-opus-5-5" },
+      "provider": {
+        "name": "Anthropic",
+        "slug": "anthropic"
+      },
+      "model": {
+        "name": "Claude Opus 5.5",
+        "slug": "claude-opus-5-5"
+      },
       "company": "Anthropic",
       "model_name": "Claude Opus 5.5",
       "project_name": "Redline Riviera",
       "dev_time_value": 80,
       "dev_time_unit": "minutes",
       "dev_time_approximate": true,
-      "features": ["Jogo de corrida 3D", "Três pistas", "Garagem", "Personalização de veículos", "Nitro", "Sistema de progressão", "Diferentes ambientes"],
-      "play_url": "https://itallovero.github.io/claude-vero/",
+      "features": [
+        "Corrida 3D",
+        "Garagem e personalização de veículos",
+        "Nitro",
+        "Progressão e créditos",
+        "Circuitos costeiro, de montanha e urbano",
+        "Interface de corrida"
+      ],
+      "play_url": "https://itallovero.github.io/REDLINE-RIVIERA/",
       "repo_url": "https://github.com/itallovero/REDLINE-RIVIERA",
-      "sort_order": 3
+      "sort_order": 3,
+      "description": "Redline Riviera é um jogo de corrida 3D com ambientes costeiro, de montanha e urbano, garagem, personalização de veículos, nitro e progressão.",
+      "notes": "O jogo documenta controles por teclado e gamepad. A tela inicial apareceu no celular emulado, mas a corrida não foi validada nesse dispositivo.",
+      "materials": [
+        {
+          "title": "Menu principal",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/redline-menu.webp",
+          "description": "Menu principal de Redline Riviera. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "title": "Garagem e pintura",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/redline-garagem.webp",
+          "description": "Garagem e pintura de Redline Riviera. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        },
+        {
+          "title": "Seleção das três pistas",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/redline-pistas.webp",
+          "description": "Seleção das três pistas de Redline Riviera. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 2,
+          "status": "published"
+        },
+        {
+          "title": "Corrida em Costa Rossa",
+          "type": "image",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/exp-0001/redline-gameplay.webp",
+          "description": "Corrida em Costa Rossa de Redline Riviera. Versão pública do GitHub Pages.",
+          "mime_type": "image/webp",
+          "sort_order": 3,
+          "status": "published"
+        }
+      ]
     }
   ],
   "materials": [],
   "prompt": {
-    "title": "Prompt original — AI Racing Game Challenge",
+    "title": "AI Racing Game Challenge — Prompt Original",
     "slug": "ai-racing-game-challenge-prompt-original",
     "content": null,
     "content_file": "EXP-0001.prompt.txt",
-    "format": "text"
+    "format": "markdown",
+    "description": "Instruções entregues aos três participantes do EXP-0001."
   },
-  "poll": { "create": true, "rules": "Um voto por conta autenticada. O voto não pode ser alterado. Não é obrigatório jogar para votar, mas recomendamos testar os três jogos." }
+  "poll": {
+    "create": true,
+    "rules": "Antes de votar, recomendamos que você teste os três jogos e considere aspectos como qualidade gráfica, jogabilidade, física, funcionalidades, desempenho, criatividade e experiência geral.\n\nO tempo de desenvolvimento é apenas uma das informações disponíveis e não determina automaticamente a qualidade do resultado.\n\nEscolha o jogo que, na sua opinião, apresentou o melhor resultado."
+  }
 }

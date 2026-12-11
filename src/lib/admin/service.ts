@@ -490,7 +490,7 @@ export interface ImportReport {
  * Importa um experimento de forma idempotente (por slug). Sempre cria/atualiza como RASCUNHO.
  * Nunca toca em votos ou resultados. Nunca abre votação. Prompts só são criados com conteúdo integral fornecido.
  */
-export async function importExperiment(sb: SupabaseClient, raw: ImportData): Promise<ImportReport> {
+export async function importExperiment(sb: SupabaseClient, raw: ImportData, { updateDraft = false } = {}): Promise<ImportReport> {
   const input = ImportSchema.parse(raw);
   const report: ImportReport = { experiment: { id: "", code: "", slug: "", created: false }, created: [], skipped: [], pending: [] };
   const { category_slug, ...exp } = input.experiment;
@@ -506,13 +506,21 @@ export async function importExperiment(sb: SupabaseClient, raw: ImportData): Pro
   const { data: existing } = await sb.from("experiments").select("id, code, slug, status").eq("slug", slug).maybeSingle();
   if (existing) {
     report.experiment = { id: existing.id, code: existing.code, slug: existing.slug, created: false };
-    report.skipped.push(`Experimento ${existing.code} já existe (${existing.status}); dados básicos não foram sobrescritos.`);
+    if (updateDraft) {
+      if (existing.status !== "draft") throw new AdminError("A atualização por arquivo exige um experimento em rascunho.");
+      const patch = ExperimentInput.partial().parse({ ...exp, ...(category_slug ? { category_id: categoryId } : {}) });
+      check(await sb.from("experiments").update(patch).eq("id", existing.id).eq("status", "draft").select("id").single());
+      report.created.push(`Experimento ${existing.code} atualizado em rascunho.`);
+    } else {
+      report.skipped.push(`Experimento ${existing.code} já existe (${existing.status}); dados básicos não foram sobrescritos.`);
+    }
   } else {
     const created = await createExperiment(sb, { ...exp, slug, category_id: categoryId });
     report.experiment = { ...created, created: true };
     report.created.push(`Experimento ${created.code} (rascunho)`);
   }
   const experimentId = report.experiment.id;
+  const linkedModels = new Set<string>();
 
   const { data: currentParts } = await sb.from("experiment_participants").select("id, model_name, model_version, project_name").eq("experiment_id", experimentId);
   for (const [i, p] of input.participants.entries()) {
@@ -537,11 +545,17 @@ export async function importExperiment(sb: SupabaseClient, raw: ImportData): Pro
     let participantId: string;
     if (dup) {
       participantId = dup.id;
-      report.skipped.push(`Participante ${pdata.model_name} já cadastrado.`);
+      if (updateDraft) {
+        await updateParticipant(sb, participantId, { ...pdata, ...(modelId ? { model_id: modelId } : {}) });
+        report.created.push(`Participante ${pdata.model_name} atualizado.`);
+      } else {
+        report.skipped.push(`Participante ${pdata.model_name} já cadastrado.`);
+      }
     } else {
       participantId = (await addParticipant(sb, experimentId, { ...pdata, model_id: modelId, sort_order: pdata.sort_order ?? i + 1 })).id;
       report.created.push(`Participante ${pdata.model_name}${pdata.project_name ? ` — ${pdata.project_name}` : ""}`);
     }
+    if (modelId) linkedModels.add(modelId);
     for (const mat of materials ?? []) {
       const { data: same } = await sb.from("experiment_materials").select("id").eq("experiment_id", experimentId).eq("participant_id", participantId).eq("url", mat.url ?? "").maybeSingle();
       if (same) { report.skipped.push(`Material ${mat.title} já existe.`); continue; }
@@ -563,20 +577,46 @@ export async function importExperiment(sb: SupabaseClient, raw: ImportData): Pro
       report.pending.push("Prompt original: conteúdo integral ainda não fornecido. Nada foi inventado ou reconstruído.");
     } else {
       const pslug = input.prompt.slug ?? slugify(input.prompt.title);
-      const { data: existingPrompt } = await sb.from("prompts").select("id").eq("slug", pslug).maybeSingle();
-      if (existingPrompt) {
+      const { data: existingPrompt, error: promptError } = await sb.from("prompts").select("id, code").eq("slug", pslug).maybeSingle();
+      if (promptError) throw new AdminError(promptError.message);
+      if (existingPrompt && !updateDraft) {
         report.skipped.push(`Prompt ${pslug} já existe; para alterar o conteúdo crie uma nova versão explicitamente.`);
       } else {
-        const created = await createPrompt(sb, { title: input.prompt.title, slug: pslug, description: input.prompt.description ?? null, category_id: categoryId, content: input.prompt.content, format: input.prompt.format ?? "text", source_filename: input.prompt.content_file ?? null });
-        await linkPromptVersion(sb, experimentId, created.version!.id, "original");
-        report.created.push(`Prompt ${created.code} v1 (SHA-256 ${created.version!.sha256.slice(0, 12)}…) vinculado ao experimento`);
+        const versionInput = { content: input.prompt.content, format: input.prompt.format, source_filename: input.prompt.content_file };
+        let prompt = existingPrompt;
+        let version: { id: string; version: number; sha256: string } | null;
+        if (prompt) {
+          const { data: firstVersion, error } = await sb.from("prompt_versions").select("id, version, sha256, content")
+            .eq("prompt_id", prompt.id).eq("version", 1).maybeSingle();
+          if (error) throw new AdminError(error.message);
+          if (firstVersion && firstVersion.content !== input.prompt.content) {
+            throw new AdminError("A primeira versão cadastrada do prompt diverge do arquivo original.");
+          }
+          version = firstVersion ?? await addPromptVersion(sb, prompt.id, versionInput);
+        } else {
+          const created = await createPrompt(sb, { ...versionInput, title: input.prompt.title, slug: pslug, description: input.prompt.description ?? null, category_id: categoryId });
+          prompt = created;
+          version = created.version;
+        }
+        if (!version) throw new AdminError("Não foi possível confirmar a versão original do prompt.");
+        if (linkedModels.size) {
+          check(await sb.from("prompt_models").upsert(
+            [...linkedModels].map((model_id) => ({ prompt_id: prompt.id, model_id })),
+            { onConflict: "prompt_id,model_id", ignoreDuplicates: true },
+          ));
+        }
+        await linkPromptVersion(sb, experimentId, version.id, "original");
+        report.created.push(`Prompt ${prompt.code} v${version.version} (SHA-256 ${version.sha256.slice(0, 12)}…) vinculado ao experimento`);
       }
     }
   }
 
   if (input.poll?.create) {
-    const { data: poll } = await sb.from("polls").select("id").eq("experiment_id", experimentId).maybeSingle();
-    if (poll) report.skipped.push("Votação já existe.");
+    const { data: poll } = await sb.from("polls").select("id, status").eq("experiment_id", experimentId).maybeSingle();
+    if (poll?.status === "draft" && updateDraft && input.poll.rules !== undefined) {
+      check(await sb.from("polls").update({ rules: input.poll.rules }).eq("id", poll.id).eq("status", "draft").select("id").single());
+      report.created.push("Orientação da votação atualizada em rascunho.");
+    } else if (poll) report.skipped.push("Votação já existe.");
     else {
       await createPoll(sb, experimentId, { rules: input.poll.rules ?? null });
       report.created.push("Votação em rascunho (não aberta)");

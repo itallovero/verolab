@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { Code2, ExternalLink, GitCommitHorizontal, Gamepad2 } from "lucide-react";
 import { TrackedLink } from "@/components/site/tracker";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -6,15 +7,16 @@ import { formatDate, formatDuration, formatMoney, hostOf } from "@/lib/format";
 import type { Material, Participant } from "@/lib/types";
 
 /** Card idêntico para todos os participantes: mesma hierarquia, mesma estrutura, sem destaque privilegiado. */
-export function ParticipantCard({ p, materials, index }: { p: Participant; materials: Material[]; index: number }) {
+export function ParticipantCard({ p, materials, game = false }: { p: Participant; materials: Material[]; game?: boolean }) {
   const duration = formatDuration(p.dev_time_value, p.dev_time_unit, p.dev_time_approximate);
   const cost = formatMoney(p.cost_amount, p.cost_currency);
   const company = p.company ?? p.model?.provider?.name ?? null;
+  const gallery = materials.filter((m): m is Material & { url: string } => m.type === "image" && Boolean(m.url));
+  const attachments = materials.filter((m) => m.type !== "image" || !m.url);
   return (
     <article id={`participante-${p.id}`} className="flex flex-col rounded-lg border border-navy-700 bg-navy-900/70">
       <header className="border-b border-navy-700/60 p-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Participante {String(index + 1).padStart(2, "0")}</p>
-        <h3 className="mt-2 text-lg font-semibold tracking-tight text-ice">
+        <h3 className="text-lg font-semibold tracking-tight text-ice">
           {p.model_name}
           {p.model_version && <span className="font-normal text-muted"> {p.model_version}</span>}
         </h3>
@@ -29,6 +31,24 @@ export function ParticipantCard({ p, materials, index }: { p: Participant; mater
             <p className="mt-0.5 text-[15px] font-medium text-ice">{p.project_name}</p>
           </div>
         )}
+        <div className="flex flex-col gap-2">
+          {p.play_url && (
+            <TrackedLink href={p.play_url} event="play_click" entityType="participant" entityId={p.id}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-royal px-4 text-sm font-medium text-white transition-colors hover:bg-electric">
+              <Gamepad2 size={16} aria-hidden /> {game && p.project_name ? `Jogar ${p.project_name}` : "Testar projeto"} <ExternalLink size={13} className="opacity-70" aria-hidden />
+            </TrackedLink>
+          )}
+          <div className="flex gap-2">
+            {p.repo_url && (
+              <TrackedLink href={p.repo_url} event="repo_click" entityType="participant" entityId={p.id}
+                className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md border border-navy-700 bg-navy-900 px-3 text-[13px] font-medium text-ice hover:border-navy-600 hover:bg-navy-800">
+                <Code2 size={15} aria-hidden /> Consultar código-fonte
+              </TrackedLink>
+            )}
+            {p.play_url && <CopyButton text={p.play_url} label="Copiar link" copiedLabel="Link copiado" className="flex-1 justify-center" />}
+          </div>
+          {p.play_url && <p className="text-center text-[11px] text-muted">{hostOf(p.play_url)}</p>}
+        </div>
         {(duration || cost || p.delivered_version || p.delivered_at) && (
           <dl className="grid grid-cols-2 gap-3 text-sm">
             {duration && <div><dt className="text-xs text-muted">Tempo de desenvolvimento</dt><dd className="mt-0.5 text-ice">{duration}</dd></div>}
@@ -54,25 +74,24 @@ export function ParticipantCard({ p, materials, index }: { p: Participant; mater
           </p>
         )}
         {p.notes && <p className="rounded-md border border-navy-700 bg-navy-950/60 p-3 text-xs text-muted">{p.notes}</p>}
-        {materials.length > 0 && <MaterialList materials={materials} compact />}
-        <div className="mt-auto flex flex-col gap-2 pt-2">
-          {p.play_url && (
-            <TrackedLink href={p.play_url} event="play_click" entityType="participant" entityId={p.id}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-royal px-4 text-sm font-medium text-white transition-colors hover:bg-electric">
-              <Gamepad2 size={16} aria-hidden /> Testar projeto <ExternalLink size={13} className="opacity-70" aria-hidden />
-            </TrackedLink>
-          )}
-          <div className="flex gap-2">
-            {p.repo_url && (
-              <TrackedLink href={p.repo_url} event="repo_click" entityType="participant" entityId={p.id}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md border border-navy-700 bg-navy-900 px-3 text-[13px] font-medium text-ice hover:border-navy-600 hover:bg-navy-800">
-                <Code2 size={15} aria-hidden /> Código-fonte
-              </TrackedLink>
-            )}
-            {p.play_url && <CopyButton text={p.play_url} label="Copiar link" copiedLabel="Link copiado" className="flex-1 justify-center" />}
+        {gallery.length > 0 && (
+          <div>
+            <h4 className="mb-2 text-xs text-muted">Capturas do jogo</h4>
+            <ul className="grid grid-cols-2 gap-2">
+              {gallery.map((m) => (
+                <li key={m.id}>
+                  <TrackedLink href={m.url} event="material_click" entityType="material" entityId={m.id}
+                    className="block rounded-md border border-navy-700 hover:border-sky">
+                    <img src={m.url} alt={m.description ?? m.title} loading="lazy" decoding="async"
+                      className="aspect-[16/10] w-full rounded-t-md bg-navy-950 object-contain" />
+                    <span className="block px-2 py-1.5 text-xs text-ice">{m.title}</span>
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
           </div>
-          {p.play_url && <p className="text-center text-[11px] text-muted">{hostOf(p.play_url)}</p>}
-        </div>
+        )}
+        {attachments.length > 0 && <MaterialList materials={attachments} compact />}
       </div>
     </article>
   );

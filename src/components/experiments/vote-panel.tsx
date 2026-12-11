@@ -66,6 +66,7 @@ export function VotePanel({
 
   return (
     <div className="rounded-lg border border-navy-700 bg-navy-900/70 p-5 sm:p-6">
+      {rules && <p className="mb-5 whitespace-pre-line text-sm leading-relaxed text-muted">{rules}</p>}
       <fieldset disabled={pending}>
         <legend className="text-sm font-medium text-ice">Escolha seu favorito</legend>
         <p className="mt-1 text-xs text-muted">
@@ -135,7 +136,6 @@ export function VotePanel({
           </button>
         )}
       </div>
-      {rules && <p className="mt-4 text-xs text-muted">{rules}</p>}
     </div>
   );
 }
