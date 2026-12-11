@@ -26,7 +26,7 @@ permitido por RLS, triggers e funções `security definer` com `search_path` vaz
   administração. O painel (Server Actions em `src/app/admin/actions.ts`) e o CLI (`scripts/admin/cli.ts`)
   chamam as mesmas funções, então as regras, validações (zod) e auditoria são idênticas.
 - **Votação** — Server Action `castVoteAction` → RPC `cast_vote`, que valida tudo no banco. Resultados só
-  por `get_poll_results`, que devolve totais apenas quando a votação está encerrada (ou é "ao vivo").
+  por `get_poll_results`, que devolve totais por participante após o encerramento da votação.
 - **Analytics** — `track_event` (RPC com limite de taxa), id de sessão aleatório em `sessionStorage`,
   respeita Do Not Track, sem IP nem fingerprint.
 

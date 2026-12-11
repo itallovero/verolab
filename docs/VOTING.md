@@ -21,9 +21,8 @@ Não há cron: o estado é calculado em cada consulta por `poll_state()` com `no
 
 ## Resultados
 
-- Padrão `after_close`: `get_poll_results` só devolve contagens depois do encerramento. Durante a
+- `get_poll_results` só devolve contagens por participante depois do encerramento. Durante a
   votação o público vê apenas o estado e o prazo; nem moderadores veem as escolhas.
-- Opção `live` existe, mas não é o padrão.
 - Os resultados mostram votos e percentuais numa escala fixa de 0–100%; o site não declara vencedor
   editorial nem dá notas.
 

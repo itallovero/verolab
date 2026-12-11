@@ -289,10 +289,7 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
           {!poll ? (
             <ActionForm action={createPollAction} submitLabel="Criar votação (rascunho)">
               <input type="hidden" name="experiment_id" value={e.id} />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Select label="Divulgação dos resultados" name="results_visibility" defaultValue="after_close" options={[{ value: "after_close", label: "Somente após o encerramento (recomendado)" }, { value: "live", label: "Parciais visíveis durante a votação" }]} />
-                <TextArea label="Regras de participação" name="rules" rows={2} />
-              </div>
+              <TextArea label="Regras de participação" name="rules" rows={2} />
             </ActionForm>
           ) : (
             <div className="space-y-6">
@@ -364,13 +361,10 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
               )}
 
               {poll.status !== "cancelled" && pollState !== "closed" && (
-                <ActionForm action={updatePollAction} submitLabel="Salvar regras e divulgação" variant="secondary">
+                <ActionForm action={updatePollAction} submitLabel="Salvar regras" variant="secondary">
                   <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="op" value="settings" />
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Select label="Divulgação dos resultados" name="results_visibility" defaultValue={poll.results_visibility} options={[{ value: "after_close", label: "Somente após o encerramento" }, { value: "live", label: "Parciais visíveis" }]} />
-                    <TextArea label="Regras de participação" name="rules" defaultValue={poll.rules} rows={2} />
-                    {pollStarted && <Input label="Justificativa (obrigatória com a votação aberta)" name="change_reason" className="sm:col-span-2" />}
-                  </div>
+                  <TextArea label="Regras de participação" name="rules" defaultValue={poll.rules} rows={2} />
+                  {pollStarted && <Input label="Justificativa (obrigatória com a votação aberta)" name="change_reason" />}
                 </ActionForm>
               )}
 

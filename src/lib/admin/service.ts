@@ -319,9 +319,9 @@ export async function unlinkPromptVersion(sb: SupabaseClient, experimentId: stri
 // ---------------------------------------------------------------------------
 // Votações
 // ---------------------------------------------------------------------------
-export async function createPoll(sb: SupabaseClient, experimentId: string, opts: { rules?: string | null; results_visibility?: "after_close" | "live" } = {}) {
+export async function createPoll(sb: SupabaseClient, experimentId: string, opts: { rules?: string | null } = {}) {
   const poll = check(await sb.from("polls").insert({
-    experiment_id: experimentId, rules: opts.rules ?? null, results_visibility: opts.results_visibility ?? "after_close",
+    experiment_id: experimentId, rules: opts.rules ?? null,
   }).select("id").single()) as { id: string };
   const parts = check(await sb.from("experiment_participants").select("id").eq("experiment_id", experimentId)) as { id: string }[];
   if (parts.length) {
@@ -339,7 +339,7 @@ export async function syncPollOptions(sb: SupabaseClient, pollId: string, partic
   if (remove.length) check(await sb.from("poll_options").delete().eq("poll_id", pollId).in("participant_id", remove).select("poll_id"));
 }
 
-export async function updatePollSettings(sb: SupabaseClient, pollId: string, patch: { rules?: string | null; results_visibility?: "after_close" | "live" }, reason?: string | null) {
+export async function updatePollSettings(sb: SupabaseClient, pollId: string, patch: { rules?: string | null }, reason?: string | null) {
   const row: Record<string, unknown> = { ...patch };
   if (reason) row.change_reason = reasonSchema.parse(reason);
   check(await sb.from("polls").update(row).eq("id", pollId).select("id").single());
@@ -442,7 +442,6 @@ export const SETTINGS_SCHEMA: Record<string, z.ZodTypeAny> = {
   "site.social_links": z.array(z.object({ platform: z.string().max(40), url: z.string().url().regex(/^https:\/\//), title: z.string().max(60).optional() })).max(12),
   "home.sections": z.object({ featured: z.boolean(), recent: z.boolean(), prompts: z.boolean(), ranking: z.boolean() }),
   "polls.default_duration_days": z.number().int().min(1).max(90),
-  "polls.default_results_visibility": z.enum(["after_close", "live"]),
   "admin.timezone": z.string().max(60),
   "pages.methodology_extra": z.string().max(20000),
   "pages.privacy_extra": z.string().max(20000),

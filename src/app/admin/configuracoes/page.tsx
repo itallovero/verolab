@@ -1,6 +1,6 @@
 import { saveSettingsAction } from "@/app/admin/actions";
 import { ActionForm } from "@/components/admin/action-form";
-import { Checkbox, Input, PageTitle, Panel, Select, TextArea } from "@/components/admin/fields";
+import { Checkbox, Input, PageTitle, Panel, TextArea } from "@/components/admin/fields";
 import { requireStaff } from "@/lib/auth";
 
 export const metadata = { title: "Configurações" };
@@ -42,8 +42,6 @@ export default async function AdminSettings() {
           <Panel title="Votações">
             <div className="grid gap-4 sm:grid-cols-2">
               <Input label="Duração padrão (dias)" name="polls.default_duration_days" type="number" min="1" defaultValue={str("polls.default_duration_days") || "7"} />
-              <Select label="Divulgação padrão dos resultados" name="polls.default_results_visibility" defaultValue={str("polls.default_results_visibility") || "after_close"}
-                options={[{ value: "after_close", label: "Após o encerramento" }, { value: "live", label: "Parciais visíveis" }]} />
             </div>
           </Panel>
           <Panel title="Páginas institucionais (Markdown)" description="Complementam os textos-base de metodologia, privacidade e termos.">

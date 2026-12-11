@@ -48,7 +48,8 @@ select tests.ok(:pv2_version = 2, 'nova versão não sobrescreve a anterior');
 insert into public.experiment_prompts (experiment_id, prompt_version_id) values (:'exp1', :'pv1');
 
 -- Votação
-insert into public.polls (experiment_id) values (:'exp1') returning id as poll1 \gset
+-- Configurações legadas também precisam respeitar o embargo até o encerramento.
+insert into public.polls (experiment_id, results_visibility) values (:'exp1', 'live') returning id as poll1 \gset
 insert into public.poll_options (poll_id, experiment_id, participant_id)
 select :'poll1', :'exp1', id from public.experiment_participants where experiment_id = :'exp1';
 

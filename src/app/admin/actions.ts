@@ -270,7 +270,7 @@ export async function createPollAction(_p: Result, f: FormData): Promise<Result>
   const { sb } = await requireStaff();
   const exp = s(f, "experiment_id");
   return run(async () => {
-    await svc.createPoll(sb, exp, { rules: s(f, "rules") || null, results_visibility: (s(f, "results_visibility") || "after_close") as "after_close" });
+    await svc.createPoll(sb, exp, { rules: s(f, "rules") || null });
     return "Votação criada em rascunho com todos os participantes.";
   }, [`/admin/experimentos/${exp}`, "/admin/votacoes"]);
 }
@@ -309,7 +309,7 @@ export async function updatePollAction(_p: Result, f: FormData): Promise<Result>
     else if (op === "change_close") await svc.changePollClose(sb, poll, recifeToUtc(s(f, "closes_at")), reason);
     else if (op === "cancel") await svc.cancelPoll(sb, poll, reason);
     else if (op === "delete_draft") await svc.deleteDraftPoll(sb, poll);
-    else await svc.updatePollSettings(sb, poll, { rules: s(f, "rules") || null, results_visibility: (s(f, "results_visibility") || "after_close") as "after_close" }, reason || null);
+    else await svc.updatePollSettings(sb, poll, { rules: s(f, "rules") || null }, reason || null);
     return { close_now: "Votação encerrada.", change_close: "Encerramento alterado e registrado no histórico.", cancel: "Votação cancelada.", delete_draft: "Votação em rascunho excluída." }[op] ?? "Configurações salvas.";
   }, [`/admin/experimentos/${s(f, "experiment_id")}`, "/admin/votacoes"]);
 }
@@ -412,7 +412,6 @@ export async function saveSettingsAction(_p: Result, f: FormData): Promise<Resul
       }),
       "home.sections": { featured: bool(f, "home.featured"), recent: bool(f, "home.recent"), prompts: bool(f, "home.prompts"), ranking: bool(f, "home.ranking") },
       "polls.default_duration_days": Number(s(f, "polls.default_duration_days") || 7),
-      "polls.default_results_visibility": s(f, "polls.default_results_visibility") || "after_close",
       "pages.methodology_extra": s(f, "pages.methodology_extra"),
       "pages.privacy_extra": s(f, "pages.privacy_extra"),
       "pages.terms_extra": s(f, "pages.terms_extra"),
