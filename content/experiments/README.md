@@ -9,4 +9,4 @@ Cada arquivo `EXP-XXXX.json` descreve um experimento para `npm run admin -- impo
 - O identificador `EXP-XXXX` é gerado pelo banco. O nome do arquivo é apenas referência.
 - Nenhuma votação é aberta pela importação.
 
-`EXP-0001.prompt.txt` ainda não existe: aguardando o conteúdo integral enviado pelo proprietário.
+O original do EXP-0001 foi fornecido pelo proprietário e está na cópia local em `EXP-0001.prompt.txt`. O CLI lê esse arquivo durante a importação para cadastrar a primeira versão e registrar o SHA-256 do conteúdo integral.
