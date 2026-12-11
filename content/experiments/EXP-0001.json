@@ -45,12 +45,12 @@
         "Modo contra o relógio",
         "Interface de corrida"
       ],
-      "play_url": "https://itallovero.github.io/codex-vero/",
+      "play_url": "https://itallovero.github.io/Vertice-Atlantico/",
       "repo_url": "https://github.com/itallovero/Vertice-Atlantico",
       "sort_order": 1,
       "platform": "Codex",
       "description": "Vértice Atlântico é um jogo de corrida 3D com menu principal, garagem para seleção de veículos e um circuito em uma região costeira.",
-      "notes": "O GitHub Pages retornou 404 na verificação. A versão reproduzida localmente funcionou com teclado e exibiu controles de toque no celular emulado. As capturas vieram dessa reprodução.",
+      "notes": "Publicação no GitHub Pages restaurada. No endereço público, foram verificados o menu, a largada na Costa Brava, a aceleração por teclado, a pausa e o retorno ao menu. Os controles de toque foram verificados na reprodução local anterior, usada para as capturas.",
       "commit_sha": "03a566ca3e487e349d5c14bdaaad8ef6db8b09d9",
       "materials": [
         {
