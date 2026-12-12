@@ -128,7 +128,7 @@ export function TechnicalResults({ evaluation, participants }: { evaluation: Tec
               const x = 32 + entry.minutes / maxMinutes * 300;
               const y = 194 - entry.total * 1.62;
               return <g key={entry.model_slug}>
-                <circle cx={x} cy={y} r="5" fill={entry.color}><title>{entry.label} · {entry.minutes} min · {entry.total} pontos</title></circle>
+                <circle cx={x} cy={y} r="5" fill={entry.color}><title>{`${entry.label} · ${entry.minutes} min · ${entry.total} pontos`}</title></circle>
                 <text x={x} y={y + (index % 2 ? 19 : -11)} textAnchor={x > 275 ? "end" : "middle"} fill={entry.color} fontSize="11">{entry.label}</text>
               </g>;
             })}
