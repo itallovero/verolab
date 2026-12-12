@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { RankingRefresh } from "@/components/experiments/ranking-refresh";
 import { Badge, Container, EmptyState, Stat } from "@/components/ui/primitives";
 import { Markdown } from "@/components/ui/markdown";
 import { getModelBySlug } from "@/lib/data/models";
@@ -34,6 +35,7 @@ export default async function ModelPage({ params }: { params: Params }) {
   const { model: m, stats, history, participations } = d;
   return (
     <Container className="max-w-5xl py-10 sm:py-14">
+      <RankingRefresh />
       <Link href="/modelos" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ice"><ArrowLeft size={15} aria-hidden /> Modelos de IA</Link>
       <div className="mt-6 flex flex-wrap items-center gap-2">
         {m.provider && <Badge tone="blue">{m.provider.name}</Badge>}
@@ -44,7 +46,8 @@ export default async function ModelPage({ params }: { params: Params }) {
       {m.description && <Markdown className="mt-4">{m.description}</Markdown>}
       {m.website && <a href={m.website} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm text-sky hover:underline">Site oficial <ExternalLink size={13} aria-hidden /></a>}
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Stat label="Votos recebidos" value={formatNumber(stats?.votes_received ?? 0)} />
         <Stat label="Disputados" value={stats?.disputed ?? 0} />
         <Stat label="Resultados válidos" value={stats?.valid_results ?? 0} />
         <Stat label="Vitórias" value={stats?.wins ?? 0} />

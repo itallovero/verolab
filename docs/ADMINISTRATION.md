@@ -18,7 +18,7 @@ Acesso reservado à conta com o e-mail confirmado definido para o proprietário 
 | Configurações | Textos do site, seções da home, padrões de votação (MASTER) |
 | Exportar | JSON, CSV e Markdown (sem votos individuais) |
 
-Novas votações não têm data de encerramento. Use **Encerrar agora** na seção **Votação popular** do experimento e informe uma justificativa pública. O resultado fica disponível para o ranking popular após essa ação.
+Novas votações não têm data de encerramento. O ranking popular já soma os votos válidos de uma votação aberta. Para publicar o resultado final do experimento e registrar vitórias, derrotas e empates, use **Encerrar agora** na seção **Votação popular** e informe uma justificativa pública.
 
 ## Primeiro MASTER
 

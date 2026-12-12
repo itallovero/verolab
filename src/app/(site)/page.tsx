@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, FileText, Trophy } from "lucide-react";
 import { ExperimentCard } from "@/components/experiments/experiment-card";
 import { FeaturedExperiment } from "@/components/experiments/featured";
+import { RankingRefresh } from "@/components/experiments/ranking-refresh";
 import { RankingTable } from "@/components/experiments/ranking-table";
 import { buttonClass } from "@/components/ui/button";
 import { Container, EmptyState, Eyebrow, SectionHeader } from "@/components/ui/primitives";
@@ -23,6 +24,7 @@ export default async function HomePage() {
     sections.ranking ? getRanking() : [],
   ]);
   const recentItems = recent.items.filter((e) => e.id !== featured?.id).slice(0, 6);
+  const topRanked = ranking.filter((r) => r.votes_received > 0).slice(0, 5);
 
   return (
     <>
@@ -124,18 +126,19 @@ export default async function HomePage() {
         )}
         {sections.ranking && (
           <section>
+            <RankingRefresh />
             <SectionHeader
               eyebrow="Comunidade"
               title="Ranking da comunidade"
-              description="Calculado automaticamente a partir das votações encerradas."
+              description="Atualizado automaticamente com os votos válidos da comunidade."
               action={<Link href="/ranking" className={buttonClass("ghost", "sm")}>Ranking completo <ArrowRight size={14} aria-hidden /></Link>}
             />
-            {ranking.some((r) => r.valid_results > 0) ? (
-              <RankingTable rows={ranking.slice(0, 5)} compact />
+            {topRanked.length > 0 ? (
+              <RankingTable rows={topRanked} compact />
             ) : (
               <EmptyState
-                title="Ainda não há resultados"
-                description="O ranking será formado quando a primeira votação da comunidade for encerrada. Nenhuma posição é definida manualmente."
+                title="Ainda não há votos válidos"
+                description="Os primeiros votos válidos já aparecem no ranking."
                 icon={<Trophy size={18} />}
               />
             )}

@@ -7,7 +7,7 @@ Leia este arquivo inteiro antes de alterar código, banco ou conteúdo.
 
 VERO LAB é a plataforma de experimentos com IA de Itallo Vero ("Nós testamos. Você decide.").
 Publica experimentos, prompts originais, entregas e evidências; a comunidade vota (1 voto por conta
-autenticada por experimento); o ranking é calculado automaticamente a partir das votações encerradas.
+autenticada por experimento); o ranking soma automaticamente os votos válidos das votações abertas e encerradas.
 
 Stack: Next.js 16 (App Router, `src/proxy.ts`), TypeScript, Tailwind 4, Supabase (Postgres + Auth +
 Storage), Vercel. Documentação completa em `docs/`.

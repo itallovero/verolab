@@ -3,8 +3,8 @@
 **Nós testamos. Você decide.** — Plataforma de experimentos com IA de Itallo Vero.
 
 Experimentos documentados, prompts originais copiáveis, entregas e evidências, votação da comunidade
-(um voto por conta por experimento, garantido no banco), resultados ocultos até o encerramento e ranking
-automático das IAs.
+(um voto por conta por experimento, garantido no banco), resultados finais por experimento e ranking
+das IAs atualizado com os votos das votações abertas e encerradas.
 
 ## Stack
 

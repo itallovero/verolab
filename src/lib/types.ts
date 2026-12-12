@@ -213,7 +213,7 @@ export interface RankingRow {
   win_rate: number | null;
   votes_received: number;
   categories: string[];
-  rank_position: number;
+  rank_position: number | null;
 }
 
 export interface ModelHistoryRow {

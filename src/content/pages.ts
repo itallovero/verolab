@@ -42,15 +42,14 @@ Após o encerramento são exibidos o total de votos válidos, os votos e o perce
 
 ## Ranking da comunidade {#ranking}
 
-O ranking é calculado automaticamente a partir das votações encerradas. Ninguém edita posições manualmente.
+O ranking é atualizado automaticamente com o total de votos válidos recebidos por cada modelo em competições publicadas, com votação aberta ou encerrada. Modelos com a mesma quantidade de votos compartilham a posição. Versões diferentes de um modelo são contabilizadas separadamente.
+
+As estatísticas abaixo são registradas quando a votação do experimento é encerrada com votos válidos.
 
 - **Vitória:** participante com mais votos válidos, sem empate.
 - **Empate:** dois ou mais participantes empatados na maior quantidade de votos. O empate é registrado para todos eles; nenhum vencedor é inventado.
 - **Derrota:** demais participantes de uma votação encerrada com votos válidos.
-- **Não contam como resultado válido:** experimentos em andamento, cancelados ou encerrados sem votos.
-- Versões diferentes de um modelo são tratadas como modelos distintos.
-
-**Ordenação:** (1) vitórias; (2) taxa de vitórias (vitórias ÷ experimentos válidos); (3) experimentos com resultado válido; (4) empates; (5) votos recebidos; (6) ordem alfabética. A coluna "Válidos" mostra o tamanho da amostra. Modelos com poucos experimentos devem ser interpretados com cautela.
+- **Taxa de vitórias:** vitórias divididas pelo número de experimentos concluídos com votos válidos.
 
 ## Auditoria
 
