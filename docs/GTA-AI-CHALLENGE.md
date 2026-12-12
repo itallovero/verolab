@@ -25,7 +25,7 @@ O experimento usa o catálogo, o armazenamento, a votação autenticada e o rank
 ## Publicação
 
 - [Experimento público](https://verolab-psi.vercel.app/experimentos/gta-ai-challenge) como EXP-0002, com quatro participantes e nove materiais vinculados. [Prompt público](https://verolab-psi.vercel.app/prompts/gta-ai-challenge-prompt-original) como PRM-0002, versão 1.
-- Votação aberta em 12 de dezembro de 2026 às 13h58, com encerramento em 19 de dezembro de 2026 às 13h58, horário de Brasília. As quatro opções apareceram na página pública e as parciais permanecem ocultas.
+- Votação aberta em 12 de dezembro de 2026 às 13h58, horário de Brasília. A política atual é de encerramento manual pelo proprietário. As quatro opções apareceram na página pública e as parciais permanecem ocultas até o encerramento.
 - A migração passou na suíte SQL em PostgreSQL 16 isolado e foi aplicada pelo SQL Editor do projeto de produção. O painel confirmou o tipo JSONB e a persistência dos resultados.
 - O build inicial saiu pelo [deploy de produção](https://vercel.com/itallocaladointenseadm-4106s-projects/verolab/39BSgEeASLg3TFFjTKyGFu8aFbBx), commit `c18db5959f6ac61cd64b65dcb5cf98c2b5620a05`. A verificação de navegador identificou um erro de hidratação do título do gráfico. O título foi convertido em uma única string.
 - Cadastros externos seguem limitados pelo login. Permanecem pendentes a thumbnail oficial, o vídeo final do experimento e os textos operacionais complementares.

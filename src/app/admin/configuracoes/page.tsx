@@ -39,11 +39,6 @@ export default async function AdminSettings() {
             </div>
             <p className="mt-3 text-xs text-muted">O experimento em destaque é escolhido na página do experimento (Publicação → Destacar).</p>
           </Panel>
-          <Panel title="Votações">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input label="Duração padrão (dias)" name="polls.default_duration_days" type="number" min="1" defaultValue={str("polls.default_duration_days") || "7"} />
-            </div>
-          </Panel>
           <Panel title="Páginas institucionais (Markdown)" description="Complementam os textos-base de metodologia, privacidade e termos.">
             <div className="grid gap-4">
               <TextArea label="Sobre (substitui o texto padrão quando preenchido)" name="pages.about" defaultValue={str("pages.about")} rows={5} />

@@ -24,7 +24,7 @@ export default async function AdminPolls() {
                   <td className="px-4 py-3"><Link href={`/admin/experimentos/${p.experiment.id}#votacao`} className="text-ice hover:underline"><span className="font-mono text-sky">{p.experiment.code}</span> {p.experiment.title}</Link></td>
                   <td className="px-4 py-3"><Badge tone={st === "open" ? "success" : st === "cancelled" ? "danger" : st === "scheduled" ? "blue" : "neutral"}>{POLL_STATE_LABEL[st]}</Badge></td>
                   <td className="px-4 py-3 text-xs text-muted">{formatDateTime(p.opens_at)}</td>
-                  <td className="px-4 py-3 text-xs text-muted">{formatDateTime(p.closes_at)}</td>
+                  <td className="px-4 py-3 text-xs text-muted">{p.closes_at ? formatDateTime(p.closes_at) : "Manual"}</td>
                   <td className="px-4 py-3 text-muted">{p.poll_options?.[0]?.count ?? 0}</td>
                   <td className="px-4 py-3"><Link href={`/admin/votacoes/${p.id}`} className="text-sky hover:underline">Moderação</Link></td>
                 </tr>

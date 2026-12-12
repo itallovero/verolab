@@ -96,9 +96,9 @@ export const MATERIAL_TYPE_LABEL: Record<MaterialType, string> = {
 
 export function pollStateFrom(status: string, opensAt: string | null, closesAt: string | null, now = Date.now()): PollState {
   if (status === "cancelled") return "cancelled";
-  if (status === "draft" || !opensAt || !closesAt) return "draft";
+  if (status === "draft" || !opensAt) return "draft";
   if (now < Date.parse(opensAt)) return "scheduled";
-  if (now < Date.parse(closesAt)) return "open";
+  if (!closesAt || now < Date.parse(closesAt)) return "open";
   return "closed";
 }
 

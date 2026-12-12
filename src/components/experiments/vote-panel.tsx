@@ -70,7 +70,8 @@ export function VotePanel({
       <fieldset disabled={pending}>
         <legend className="text-sm font-medium text-ice">Escolha seu favorito</legend>
         <p className="mt-1 text-xs text-muted">
-          A ordem dos participantes é aleatória para cada visitante. Votação aberta até {formatDateTime(closesAt)}.
+          A ordem dos participantes é aleatória para cada visitante.{" "}
+          {closesAt ? `Votação aberta até ${formatDateTime(closesAt)}.` : "Votação aberta até o encerramento pelo organizador."}
         </p>
         <div className="mt-4 grid gap-2">
           {options.map((o) => (

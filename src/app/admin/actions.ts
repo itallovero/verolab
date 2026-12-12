@@ -309,9 +309,9 @@ export async function schedulePollAction(_p: Result, f: FormData): Promise<Resul
   const { sb } = await requireStaff();
   return run(async () => {
     if (s(f, "confirm_authorized") !== "on") throw new Error("Confirme que a abertura foi autorizada pelo proprietário.");
-    if (s(f, "mode") === "now") await svc.openPollNow(sb, s(f, "poll_id"), Number(s(f, "duration_days") || 7));
-    else await svc.schedulePoll(sb, s(f, "poll_id"), recifeToUtc(s(f, "opens_at")), recifeToUtc(s(f, "closes_at")));
-    return s(f, "mode") === "now" ? "Votação aberta." : "Votação agendada.";
+    const now = s(f, "mode") === "now";
+    await svc.schedulePoll(sb, s(f, "poll_id"), now ? new Date() : recifeToUtc(s(f, "opens_at")));
+    return now ? "Votação aberta sem prazo." : "Abertura agendada. O encerramento será manual.";
   }, [`/admin/experimentos/${s(f, "experiment_id")}`, "/admin/votacoes"]);
 }
 
@@ -322,11 +322,11 @@ export async function updatePollAction(_p: Result, f: FormData): Promise<Result>
     const reason = s(f, "change_reason");
     const op = s(f, "op");
     if (op === "close_now") await svc.closePollNow(sb, poll, reason);
-    else if (op === "change_close") await svc.changePollClose(sb, poll, recifeToUtc(s(f, "closes_at")), reason);
+    else if (op === "remove_deadline") await svc.changePollClose(sb, poll, null, reason);
     else if (op === "cancel") await svc.cancelPoll(sb, poll, reason);
     else if (op === "delete_draft") await svc.deleteDraftPoll(sb, poll);
     else await svc.updatePollSettings(sb, poll, { rules: s(f, "rules") || null }, reason || null);
-    return { close_now: "Votação encerrada.", change_close: "Encerramento alterado e registrado no histórico.", cancel: "Votação cancelada.", delete_draft: "Votação em rascunho excluída." }[op] ?? "Configurações salvas.";
+    return { close_now: "Votação encerrada.", remove_deadline: "A votação agora tem encerramento manual.", cancel: "Votação cancelada.", delete_draft: "Votação em rascunho excluída." }[op] ?? "Configurações salvas.";
   }, [`/admin/experimentos/${s(f, "experiment_id")}`, "/admin/votacoes"]);
 }
 
@@ -427,7 +427,6 @@ export async function saveSettingsAction(_p: Result, f: FormData): Promise<Resul
         return { platform, url, ...(title.length ? { title: title.join(" ") } : {}) };
       }),
       "home.sections": { featured: bool(f, "home.featured"), recent: bool(f, "home.recent"), prompts: bool(f, "home.prompts"), ranking: bool(f, "home.ranking") },
-      "polls.default_duration_days": Number(s(f, "polls.default_duration_days") || 7),
       "pages.methodology_extra": s(f, "pages.methodology_extra"),
       "pages.privacy_extra": s(f, "pages.privacy_extra"),
       "pages.terms_extra": s(f, "pages.terms_extra"),

@@ -10,13 +10,15 @@ Acesso reservado à conta com o e-mail confirmado definido para o proprietário 
 | Experimentos | Criar/editar, participantes, materiais, prompts vinculados, publicar/arquivar, pré-visualizar |
 | Prompts | Criar, versionar (versões imutáveis com SHA-256), publicar |
 | Materiais | Links e arquivos (bucket privado `materials`, URLs assinadas) |
-| Votações | Criar, agendar/abrir (com confirmação de autorização), alterar encerramento com justificativa, encerrar, cancelar; moderação de votos |
+| Votações | Criar, agendar a abertura ou abrir agora, remover prazo legado, encerrar manualmente e moderar votos |
 | Modelos | Provedores, modelos de IA, categorias |
 | Usuários | Lista (e-mail mascarado exceto para MASTER), bloqueio, pedidos de exclusão, papéis (MASTER) |
 | Analytics | Visitas, origens, UTM, eventos — sem dados pessoais |
 | Auditoria | Log imutável de todas as alterações, com origem (painel/automação/sistema) |
 | Configurações | Textos do site, seções da home, padrões de votação (MASTER) |
 | Exportar | JSON, CSV e Markdown (sem votos individuais) |
+
+Novas votações não têm data de encerramento. Use **Encerrar agora** na seção **Votação popular** do experimento e informe uma justificativa pública. O resultado fica disponível para o ranking popular após essa ação.
 
 ## Primeiro MASTER
 

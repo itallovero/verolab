@@ -20,12 +20,6 @@ import type { Experiment, Material, Participant, Poll, PollResults } from "@/lib
 
 export const metadata = { title: "Editar experimento" };
 
-function toRecifeLocal(iso: string | null): string {
-  if (!iso) return "";
-  const d = new Date(new Date(iso).getTime() - 3 * 3600_000);
-  return d.toISOString().slice(0, 16);
-}
-
 export default async function EditExperiment({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { sb } = await requireStaff();
@@ -33,7 +27,7 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
   if (!exp) notFound();
   const e = exp as Experiment;
 
-  const [cats, models, parts, mats, links, versions, pollRes, logs, changelog, settings] = await Promise.all([
+  const [cats, models, parts, mats, links, versions, pollRes, logs, changelog] = await Promise.all([
     sb.from("categories").select("id, name").order("sort_order"),
     sb.from("ai_models").select("id, name, version, provider:ai_providers(name)").order("name"),
     sb.from("experiment_participants").select("*").eq("experiment_id", id).order("sort_order"),
@@ -43,7 +37,6 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
     sb.from("polls").select("*, poll_options(participant_id)").eq("experiment_id", id).maybeSingle(),
     sb.from("admin_audit_logs").select("*").or(`entity_id.eq.${id},changes->experiment_id->>to.eq.${id}`).order("created_at", { ascending: false }).limit(30),
     sb.from("experiment_changelog").select("*").eq("experiment_id", id).order("created_at", { ascending: false }),
-    sb.from("platform_settings").select("value").eq("key", "polls.default_duration_days").maybeSingle(),
   ]);
 
   const participants = (parts.data ?? []) as Participant[];
@@ -54,7 +47,6 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
   const modelOpts = ((models.data ?? []) as unknown as { id: string; name: string; version: string | null; provider: { name: string } | null }[])
     .map((m) => ({ id: m.id, label: `${m.provider?.name ?? ""} · ${m.name}${m.version ? ` ${m.version}` : ""}` }));
   const partLabel = (p: Participant) => `${p.model_name}${p.model_version ? ` ${p.model_version}` : ""}${p.project_name ? ` — ${p.project_name}` : ""}`;
-  const defaultDays = Number(settings.data?.value ?? 7) || 7;
 
   let overview: Record<string, unknown> | null = null;
   let results: PollResults | null = null;
@@ -292,7 +284,7 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
         </Panel>
 
         <Panel id="votacao" title="Votação popular"
-          description={poll ? <>Estado: <strong className="text-ice">{POLL_STATE_LABEL[pollState!]}</strong>{poll.opens_at && <> · abre {formatDateTime(poll.opens_at)}</>}{poll.closes_at && <> · encerra {formatDateTime(poll.closes_at)}</>}</> : "Nem todo experimento precisa de votação."}
+          description={poll ? <>Estado: <strong className="text-ice">{POLL_STATE_LABEL[pollState!]}</strong>{poll.opens_at && <> · abre {formatDateTime(poll.opens_at)}</>}{poll.closes_at ? <> · encerra {formatDateTime(poll.closes_at)}</> : <> · encerramento manual</>}</> : "Nem todo experimento precisa de votação."}
           actions={poll && <Link href={`/admin/votacoes/${poll.id}`} className={buttonClass("secondary", "sm")}>Indicadores e moderação</Link>}>
           {!poll ? (
             <ActionForm action={createPollAction} submitLabel="Criar votação (rascunho)">
@@ -324,19 +316,15 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
               {poll.status === "draft" && (
                 <div className="rounded-md border border-warning/30 bg-warning/5 p-4">
                   <h3 className="text-sm font-medium text-amber-200">Abrir ou agendar a votação</h3>
-                  <p className="mt-1 text-xs text-muted">Depois do início, datas de abertura, participantes e prompt ficam congelados. Horários no fuso de Recife (UTC−3).</p>
+                  <p className="mt-1 text-xs text-muted">A votação fica aberta até o encerramento pelo painel. Depois da abertura, participantes e prompt ficam congelados. Horário de Brasília (UTC−3).</p>
                   <div className="mt-4 grid gap-6 lg:grid-cols-2">
-                    <ActionForm action={schedulePollAction} submitLabel="Agendar" variant="secondary" confirmMessage="Agendar a votação com estas datas?">
+                    <ActionForm action={schedulePollAction} submitLabel="Agendar abertura" variant="secondary" confirmMessage="Agendar a abertura da votação?">
                       <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="mode" value="schedule" />
-                      <div className="grid gap-3 sm:grid-cols-2">
-                        <Input label="Abertura" name="opens_at" type="datetime-local" required />
-                        <Input label="Encerramento" name="closes_at" type="datetime-local" required />
-                      </div>
+                      <Input label="Abertura" name="opens_at" type="datetime-local" required />
                       <Checkbox name="confirm_authorized" label="O proprietário autorizou explicitamente esta abertura" />
                     </ActionForm>
                     <ActionForm action={schedulePollAction} submitLabel="Abrir agora" confirmMessage="Abrir a votação AGORA? Esta ação inicia a contagem oficial.">
                       <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="mode" value="now" />
-                      <Input label="Duração (dias)" name="duration_days" type="number" min="1" defaultValue={defaultDays} />
                       <Checkbox name="confirm_authorized" label="O proprietário autorizou explicitamente esta abertura" />
                     </ActionForm>
                   </div>
@@ -350,11 +338,12 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
 
               {(pollState === "open" || pollState === "scheduled") && (
                 <div className="grid gap-6 lg:grid-cols-3">
-                  <ActionForm action={updatePollAction} submitLabel="Alterar encerramento" variant="secondary">
-                    <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="op" value="change_close" />
-                    <Input label="Novo encerramento" name="closes_at" type="datetime-local" defaultValue={toRecifeLocal(poll.closes_at)} required />
-                    <Input label="Justificativa pública" name="change_reason" required />
-                  </ActionForm>
+                  {poll.closes_at && (
+                    <ActionForm action={updatePollAction} submitLabel="Remover prazo" variant="secondary">
+                      <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="op" value="remove_deadline" />
+                      <Input label="Justificativa pública" name="change_reason" required />
+                    </ActionForm>
+                  )}
                   {pollState === "open" && (
                     <ActionForm action={updatePollAction} submitLabel="Encerrar agora" variant="secondary" confirmMessage="Encerrar a votação agora? Esta ação é definitiva.">
                       <input type="hidden" name="poll_id" value={poll.id} /><input type="hidden" name="experiment_id" value={e.id} /><input type="hidden" name="op" value="close_now" />

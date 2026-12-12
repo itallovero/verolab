@@ -12,7 +12,6 @@ export interface SiteSettings {
   contactEmail: string | null;
   socialLinks: SocialLink[];
   homeSections: { featured: boolean; recent: boolean; prompts: boolean; ranking: boolean };
-  pollDefaultDurationDays: number;
   methodologyExtra: string;
   privacyExtra: string;
   termsExtra: string;
@@ -29,7 +28,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   contactEmail: null,
   socialLinks: [],
   homeSections: { featured: true, recent: true, prompts: true, ranking: true },
-  pollDefaultDurationDays: 7,
   methodologyExtra: "",
   privacyExtra: "",
   termsExtra: "",
@@ -45,7 +43,6 @@ const MAP: Record<string, keyof SiteSettings> = {
   "site.contact_email": "contactEmail",
   "site.social_links": "socialLinks",
   "home.sections": "homeSections",
-  "polls.default_duration_days": "pollDefaultDurationDays",
   "pages.methodology_extra": "methodologyExtra",
   "pages.privacy_extra": "privacyExtra",
   "pages.terms_extra": "termsExtra",

@@ -348,19 +348,12 @@ export async function updatePollSettings(sb: SupabaseClient, pollId: string, pat
 }
 
 /** Agenda a votação (datas em UTC). Exige autorização humana explícita na primeira abertura — ver AGENTS.md. */
-export async function schedulePoll(sb: SupabaseClient, pollId: string, opensAt: Date, closesAt: Date) {
-  if (!(closesAt > opensAt)) throw new AdminError("O encerramento precisa ser depois da abertura.");
-  check(await sb.from("polls").update({ status: "scheduled", opens_at: opensAt.toISOString(), closes_at: closesAt.toISOString() }).eq("id", pollId).select("id").single());
+export async function schedulePoll(sb: SupabaseClient, pollId: string, opensAt: Date) {
+  check(await sb.from("polls").update({ status: "scheduled", opens_at: opensAt.toISOString(), closes_at: null }).eq("id", pollId).select("id").single());
 }
 
-export async function openPollNow(sb: SupabaseClient, pollId: string, durationDays: number) {
-  if (!(durationDays > 0 && durationDays <= 90)) throw new AdminError("Duração inválida (1 a 90 dias).");
-  const now = new Date();
-  await schedulePoll(sb, pollId, now, new Date(now.getTime() + durationDays * 86400000));
-}
-
-export async function changePollClose(sb: SupabaseClient, pollId: string, closesAt: Date, reason: string) {
-  check(await sb.from("polls").update({ closes_at: closesAt.toISOString(), change_reason: reasonSchema.parse(reason) }).eq("id", pollId).select("id").single());
+export async function changePollClose(sb: SupabaseClient, pollId: string, closesAt: Date | null, reason: string) {
+  check(await sb.from("polls").update({ closes_at: closesAt?.toISOString() ?? null, change_reason: reasonSchema.parse(reason) }).eq("id", pollId).select("id").single());
 }
 
 export async function closePollNow(sb: SupabaseClient, pollId: string, reason: string) {
@@ -443,7 +436,6 @@ export const SETTINGS_SCHEMA: Record<string, z.ZodTypeAny> = {
   "site.contact_email": z.string().email().nullable(),
   "site.social_links": z.array(z.object({ platform: z.string().max(40), url: z.string().url().regex(/^https:\/\//), title: z.string().max(60).optional() })).max(12),
   "home.sections": z.object({ featured: z.boolean(), recent: z.boolean(), prompts: z.boolean(), ranking: z.boolean() }),
-  "polls.default_duration_days": z.number().int().min(1).max(90),
   "admin.timezone": z.string().max(60),
   "pages.methodology_extra": z.string().max(20000),
   "pages.privacy_extra": z.string().max(20000),
