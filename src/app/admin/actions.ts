@@ -55,6 +55,17 @@ export async function createExperimentAction(_p: Result, f: FormData): Promise<R
   }, ["/admin/experimentos"]);
 }
 
+export async function importDraftAction(_p: Result, f: FormData): Promise<Result> {
+  const { sb } = await requireStaff();
+  return run(async () => {
+    let data: unknown;
+    try { data = JSON.parse(s(f, "draft_json")); }
+    catch { throw new Error("Informe um JSON de importação válido."); }
+    const report = await svc.importExperiment(sb, svc.ImportSchema.parse(data), { updateDraft: true });
+    return { message: report.experiment.code + " importado em rascunho.", redirectTo: "/admin/experimentos/" + report.experiment.id };
+  }, ["/admin/experimentos"]);
+}
+
 const EXP_TEXT_FIELDS = [
   "name", "title", "summary", "description", "duration_label", "cover_url", "cover_alt", "what_was_tested", "motivation", "objective",
   "conditions", "methodology", "rules", "deadline_label", "budget_label", "tools", "resources", "human_intervention",
@@ -70,6 +81,11 @@ export async function updateExperimentAction(_p: Result, f: FormData): Promise<R
     if (f.has("slug")) patch.slug = s(f, "slug");
     if (f.has("kind")) patch.kind = s(f, "kind");
     if (f.has("stage")) patch.stage = s(f, "stage");
+    if (f.has("technical_evaluation")) {
+      const raw = s(f, "technical_evaluation").trim();
+      try { patch.technical_evaluation = raw ? JSON.parse(raw) : null; }
+      catch { throw new Error("A avaliação técnica precisa ser um JSON válido."); }
+    }
     if (f.has("category_id")) patch.category_id = s(f, "category_id") || null;
     if (f.has("requires_desktop_present")) patch.requires_desktop = bool(f, "requires_desktop");
     if (f.has("social_links")) {

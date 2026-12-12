@@ -1,0 +1,414 @@
+{
+  "experiment": {
+    "slug": "gta-ai-challenge",
+    "name": "GTA AI Challenge",
+    "title": "4 IAs criaram seus próprios jogos inspirados em GTA",
+    "category_slug": "desenvolvimento-de-jogos",
+    "kind": "competition",
+    "stage": "completed",
+    "requires_desktop": true,
+    "summary": "Quatro IAs receberam o mesmo desafio para criar jogos 3D de mundo aberto inspirados em GTA. Experimente as quatro entregas, compare a avaliação técnica e escolha seu favorito.",
+    "description": "Quatro inteligências artificiais receberam exatamente o mesmo desafio: desenvolver, do absoluto zero, seus próprios jogos tridimensionais de mundo aberto inspirados no gênero popularizado pela franquia Grand Theft Auto.\n\nCada concorrente recebeu o mesmo prompt mestre, sem orçamento financeiro adicional e com liberdade para escolher suas tecnologias, ferramentas, arquitetura, direção artística e estratégias de desenvolvimento.\n\nAs inteligências artificiais foram incentivadas a utilizar softwares profissionais, incluindo Blender, para elevar a qualidade gráfica e desenvolver experiências completas de mundo aberto.\n\nO objetivo foi descobrir qual inteligência artificial conseguiria entregar o melhor jogo diretamente no navegador, considerando qualidade gráfica, jogabilidade, liberdade de exploração, profundidade das mecânicas, estabilidade e originalidade.\n\nOs quatro jogos estão disponíveis gratuitamente para que a comunidade possa testá-los, consultar seus códigos-fonte e votar em seu favorito.",
+    "what_was_tested": "Criação independente de jogos 3D de mundo aberto para navegador, a partir de um prompt comum.",
+    "objective": "Comparar a qualidade gráfica, a jogabilidade, a exploração, as mecânicas, a estabilidade e a originalidade demonstradas nas quatro entregas.",
+    "deadline_label": "24 horas",
+    "budget_label": "R$ 0,00 adicionais",
+    "human_intervention": "Até 10 minutos por participante",
+    "tools": "Softwares gratuitos, incluindo Blender, eram autorizados.",
+    "execution_conditions": "Uma execução oficial por participante. Jogos em 3D para navegador, publicados no GitHub Pages.",
+    "conditions": "**Modalidade** IA vs. IA · **Participantes** 4 · **Dificuldade editorial** extrema · **Desenvolvimento e avaliação técnica** concluídos.",
+    "rules": "- Mesmo prompt mestre para as quatro IAs.\n- Uma execução oficial por participante, com iterações e correções autônomas.\n- Prazo máximo de 24 horas e até 10 minutos de intervenção humana por participante.\n- Orçamento financeiro adicional de R$ 0,00.\n- Uso autorizado de softwares gratuitos, incluindo Blender.\n- Jogos com identidade própria, renderização 3D e execução direta no navegador.\n- Publicação final no GitHub Pages.",
+    "methodology": "A avaliação técnica usou amostras audiovisuais das gravações dos jogos identificados como A, B, C e D. Os resultados foram congelados antes da revelação oficial. Informações anteriores permitiam reconhecer pelo menos um projeto.\n\nAs notas registram a experiência demonstrada. Os tempos são aproximados e foram informados pelo organizador.",
+    "limitations": "A avaliação não foi integralmente cega. Não houve medições laboratoriais de FPS, latência de controles, uso de memória ou estabilidade prolongada. As notas são específicas deste desafio. Os modelos, níveis de raciocínio e ferramentas não representam necessariamente orçamentos computacionais equivalentes. Os nomes e configurações dos modelos foram informados pelo organizador.",
+    "organizer_note": "Os textos de publicação no GitHub Pages e de recuperação do projeto do Z.ai são materiais operacionais separados. As versões originais dessas instruções aguardam disponibilização.",
+    "technical_evaluation": {
+      "question": "Qual inteligência artificial criou o melhor jogo inspirado em GTA?",
+      "criteria": [
+        {
+          "label": "Qualidade gráfica e direção artística",
+          "short": "Visual",
+          "max": 15
+        },
+        {
+          "label": "Jogabilidade e controles",
+          "short": "Controles",
+          "max": 15
+        },
+        {
+          "label": "Qualidade do mundo aberto",
+          "short": "Mundo aberto",
+          "max": 15
+        },
+        {
+          "label": "Profundidade das mecânicas",
+          "short": "Mecânicas",
+          "max": 15
+        },
+        {
+          "label": "NPCs e simulação urbana",
+          "short": "NPCs",
+          "max": 10
+        },
+        {
+          "label": "Missões e progressão",
+          "short": "Missões",
+          "max": 10
+        },
+        {
+          "label": "Desempenho e estabilidade",
+          "short": "Estabilidade",
+          "max": 10
+        },
+        {
+          "label": "Interface e UX",
+          "short": "Interface",
+          "max": 5
+        },
+        {
+          "label": "Originalidade e inovação",
+          "short": "Originalidade",
+          "max": 5
+        }
+      ],
+      "entries": [
+        {
+          "model_slug": "codex-6-2-sol",
+          "label": "Codex",
+          "reasoning": "Extra High",
+          "scores": [
+            13,
+            11,
+            12,
+            11,
+            7,
+            9,
+            7,
+            5,
+            4
+          ],
+          "weaknesses": [
+            "Repetição arquitetônica em determinadas regiões",
+            "Densidade populacional relativamente baixa",
+            "Animações de personagens limitadas",
+            "Menor profundidade das atividades secundárias demonstradas"
+          ],
+          "awards": [
+            "Melhor qualidade gráfica",
+            "Melhor direção artística",
+            "Desenvolvimento mais rápido",
+            "Maior eficiência temporal"
+          ]
+        },
+        {
+          "model_slug": "claude-opus-5-5",
+          "label": "Claude",
+          "reasoning": "Extra",
+          "scores": [
+            12,
+            12,
+            13,
+            13,
+            8,
+            9,
+            5,
+            5,
+            4
+          ],
+          "weaknesses": [
+            "Falha visual relevante observada durante a gravação",
+            "Uma grande área preta encobriu parte da cena em alguns momentos",
+            "Modelagem relativamente simples dos personagens",
+            "Tempo de desenvolvimento aproximadamente quatro vezes maior que o do Codex"
+          ],
+          "awards": [
+            "Vencedor da avaliação técnica",
+            "Melhor experiência geral demonstrada",
+            "Melhor mundo aberto",
+            "Melhor simulação urbana"
+          ]
+        },
+        {
+          "model_slug": "gemini-neon",
+          "label": "Gemini",
+          "reasoning": "High",
+          "scores": [
+            10,
+            11,
+            10,
+            14,
+            7,
+            10,
+            7,
+            4,
+            4
+          ],
+          "weaknesses": [
+            "Acabamento visual inferior aos dois primeiros colocados",
+            "Grandes áreas com baixa densidade de elementos",
+            "Arquitetura repetitiva",
+            "Iluminação excessiva em determinados ambientes",
+            "Tempo de desenvolvimento elevado"
+          ],
+          "awards": [
+            "Melhores mecânicas",
+            "Melhores missões e progressão"
+          ]
+        },
+        {
+          "model_slug": "glm-5-3",
+          "label": "GLM",
+          "scores": [
+            6,
+            8,
+            8,
+            8,
+            5,
+            5,
+            7,
+            3,
+            3
+          ],
+          "weaknesses": [
+            "Modelagem tridimensional simplificada",
+            "Arquitetura repetitiva",
+            "Menor profundidade funcional demonstrada",
+            "Iluminação pouco refinada",
+            "Maior tempo de desenvolvimento",
+            "Necessidade de assistência externa para publicação"
+          ],
+          "awards": [],
+          "incident": "O Z.ai reportou erros HTTP 403 nas tentativas de publicar no GitHub. O organizador interrompeu a participação durante a espera pela versão pública. O Antigravity atuou como operador técnico de transferência e publicação, e o GLM foi reintegrado com o jogo funcionando. A pontuação técnica registrada foi mantida."
+        }
+      ],
+      "conclusion": "O Claude conquistou o primeiro lugar na avaliação técnica, demonstrando a experiência de mundo aberto mais completa entre os jogos apresentados.\n\nO Codex destacou-se pela qualidade gráfica e pela velocidade, desenvolvendo seu jogo em aproximadamente 28 minutos e ficando apenas dois pontos atrás do vencedor.\n\nO Antigravity apresentou as melhores mecânicas e sistemas de progressão, enquanto o GLM conseguiu concluir um jogo funcional, mas apresentou o menor desempenho audiovisual e necessitou de assistência técnica para publicação.\n\nOs resultados demonstram diferentes abordagens de desenvolvimento neste experimento específico, sem estabelecer superioridade universal de uma inteligência artificial.\n\nO vencedor popular será decidido pela comunidade da VERO Labs.\n\n**Aqui, nós testamos. Você decide.**"
+    }
+  },
+  "participants": [
+    {
+      "provider": {
+        "name": "OpenAI",
+        "slug": "openai"
+      },
+      "model": {
+        "name": "GPT 6.2 SOL",
+        "slug": "codex-6-2-sol"
+      },
+      "company": "OpenAI",
+      "model_name": "GPT 6.2 SOL",
+      "project_name": "Maré de Neon",
+      "platform": "Codex",
+      "dev_time_value": 28,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "play_url": "https://itallovero.github.io/Mar-de-Neon/",
+      "repo_url": "https://github.com/itallovero/Mar-de-Neon",
+      "sort_order": 1,
+      "description": "Mundo aberto urbano noturno, com veículos dirigíveis, missões narrativas e perseguições policiais fictícias.",
+      "features": [
+        "Melhor direção artística da competição",
+        "Melhor qualidade gráfica",
+        "Desenvolvimento em cerca de 28 minutos",
+        "Iluminação urbana consistente",
+        "Veículos dirigíveis",
+        "Missões narrativas e interações com personagens",
+        "Perseguições policiais fictícias",
+        "Interface profissional"
+      ],
+      "materials": [
+        {
+          "type": "image",
+          "title": "Cidade de Maré de Neon",
+          "description": "Captura de gameplay de Maré de Neon.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/mare-neon-cidade.webp",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "type": "image",
+          "title": "Exploração durante missão",
+          "description": "Captura de gameplay de Maré de Neon.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/mare-neon-missao.webp",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "provider": {
+        "name": "Anthropic",
+        "slug": "anthropic"
+      },
+      "model": {
+        "name": "Claude Opus 5.5",
+        "slug": "claude-opus-5-5"
+      },
+      "company": "Anthropic",
+      "model_name": "Claude Opus 5.5",
+      "project_name": "Solara Heat",
+      "platform": "Claude Code",
+      "dev_time_value": 113,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "play_url": "https://itallovero.github.io/SOLARA-HEAT/",
+      "repo_url": "https://github.com/itallovero/SOLARA-HEAT",
+      "sort_order": 2,
+      "description": "Mundo aberto com introdução narrativa, regiões urbanas, perseguições e um sistema de drift com pontuação.",
+      "features": [
+        "Melhor experiência geral de mundo aberto demonstrada",
+        "Introdução narrativa e diferentes regiões urbanas",
+        "Ciclo de dia e noite",
+        "Sistema de drift com pontuação",
+        "Combate fictício, sistema de procurado e perseguições",
+        "Missões com diálogos e recompensas",
+        "Diferentes veículos",
+        "Configurações gráficas detalhadas",
+        "Sistema de morte e retorno ao jogo"
+      ],
+      "materials": [
+        {
+          "type": "image",
+          "title": "Condução noturna em Porto Solara",
+          "description": "Captura de gameplay de Solara Heat.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/solara-heat-noite.webp",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "type": "image",
+          "title": "Perseguição em Porto Solara",
+          "description": "Captura de gameplay de Solara Heat.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/solara-heat-perseguicao.webp",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "provider": {
+        "name": "Google",
+        "slug": "google"
+      },
+      "model": {
+        "name": "Gemini Neon",
+        "slug": "gemini-neon"
+      },
+      "company": "Google",
+      "model_name": "Gemini Neon",
+      "project_name": "Solaris Bay",
+      "platform": "Antigravity",
+      "dev_time_value": 236,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "play_url": "https://itallovero.github.io/SOLARIS-BAY/",
+      "repo_url": "https://github.com/itallovero/SOLARIS-BAY",
+      "sort_order": 3,
+      "description": "Aventura em uma cidade litorânea explorável, com missões, economia fictícia e progressão de veículos.",
+      "features": [
+        "Melhor profundidade de mecânicas",
+        "Melhores missões e progressão",
+        "Economia fictícia",
+        "Garagem e personalização de veículos",
+        "Perseguições policiais fictícias",
+        "Recompensas por missões",
+        "Diferentes regiões exploráveis",
+        "Ciclo de dia e noite"
+      ],
+      "materials": [
+        {
+          "type": "image",
+          "title": "Perseguição à beira-mar",
+          "description": "Captura de gameplay de Solaris Bay.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/solaris-bay-transito.webp",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "type": "image",
+          "title": "Garagem e personalização",
+          "description": "Captura de gameplay de Solaris Bay.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/solaris-bay-garagem.webp",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        }
+      ]
+    },
+    {
+      "provider": {
+        "name": "Z.ai",
+        "slug": "z-ai"
+      },
+      "model": {
+        "name": "GLM 5.3",
+        "slug": "glm-5-3"
+      },
+      "company": "Z.ai",
+      "model_name": "GLM 5.3",
+      "project_name": "Baía 84 — Rádio Livre em Mundo Aberto",
+      "platform": "Z.ai",
+      "dev_time_value": 263,
+      "dev_time_unit": "minutes",
+      "dev_time_approximate": true,
+      "play_url": "https://itallovero.github.io/BAIA-84-Radio-Livre-em-Mundo-Aberto/",
+      "repo_url": "https://github.com/itallovero/BAIA-84-Radio-Livre-em-Mundo-Aberto",
+      "sort_order": 4,
+      "description": "Mundo aberto em terceira pessoa, com exploração a pé, veículos dirigíveis, pedestres e trânsito.",
+      "features": [
+        "Mundo tridimensional explorável",
+        "Personagem controlável em terceira pessoa",
+        "Veículos dirigíveis",
+        "Pedestres e trânsito",
+        "Sistema de dinheiro e indicadores de vida",
+        "Minimapa e menu principal",
+        "Identidade visual própria"
+      ],
+      "materials": [
+        {
+          "type": "image",
+          "title": "Exploração em terceira pessoa",
+          "description": "Captura de gameplay de Baía 84 — Rádio Livre em Mundo Aberto.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/baia-84-exploracao.webp",
+          "mime_type": "image/webp",
+          "sort_order": 0,
+          "status": "published"
+        },
+        {
+          "type": "image",
+          "title": "Veículo dirigível em Baía 84",
+          "description": "Captura de gameplay de Baía 84 — Rádio Livre em Mundo Aberto.",
+          "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/baia-84-conducao.webp",
+          "mime_type": "image/webp",
+          "sort_order": 1,
+          "status": "published"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "title": "Baixar PDF do documento-fonte",
+      "type": "pdf",
+      "description": "Exportação direta do documento-fonte do Drive, com 19 páginas. Inclui o prompt mestre e a diretriz de produção gráfica.",
+      "url": "https://verolab-psi.vercel.app/experimentos-assets/gta-ai-challenge/prompt-gta.pdf",
+      "version": "prompt-original",
+      "mime_type": "application/pdf",
+      "status": "published"
+    }
+  ],
+  "prompt": {
+    "title": "The Ultimate GTA AI Challenge — Prompt Original",
+    "slug": "gta-ai-challenge-prompt-original",
+    "description": "Prompt mestre e diretriz complementar de produção gráfica. Exportação integral em texto do documento-fonte do desafio.",
+    "content_file": "GTA-AI-CHALLENGE.prompt.txt",
+    "format": "text"
+  },
+  "poll": {
+    "create": true,
+    "rules": "Teste os quatro jogos e escolha aquele que você considera o melhor resultado. A votação aceita um voto por conta autenticada. A classificação popular é divulgada após o encerramento."
+  }
+}

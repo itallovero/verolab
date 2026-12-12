@@ -11,6 +11,7 @@ import { ParticipantCard } from "@/components/experiments/participant-card";
 import { PollBadge } from "@/components/experiments/poll-badge";
 import { PromptBlock } from "@/components/experiments/prompt-block";
 import { ResultsPanel } from "@/components/experiments/results-panel";
+import { TechnicalResults } from "@/components/experiments/technical-results";
 import { VotePanel } from "@/components/experiments/vote-panel";
 import { EntityViewTracker } from "@/components/site/tracker";
 import { Markdown } from "@/components/ui/markdown";
@@ -62,6 +63,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   if (!data) notFound();
   const { experiment: e, participants, materials, prompts, poll, changelog, related } = data;
   const editorial = getExperimentEditorial(e.code);
+  const technical = e.technical_evaluation;
 
   // Ordem aleatória estável por visitante (semente de sessão) — nenhum participante recebe posição privilegiada.
   const seed = (await cookies()).get("vl_seed")?.value ?? crypto.randomUUID();
@@ -83,11 +85,12 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const optionIds = new Set(poll?.option_ids ?? []);
   const voteOptions = ordered.filter((p) => optionIds.has(p.id)).map((p) => ({
     id: p.id,
-    label: `${p.model_name}${p.model_version ? ` ${p.model_version}` : ""}`,
-    sublabel: p.project_name,
+    label: technical?.entries.find((entry) => entry.model_slug === p.model?.slug)?.label ?? `${p.model_name}${p.model_version ? ` ${p.model_version}` : ""}`,
+    sublabel: technical ? p.project_name?.split(" — ")[0] : p.project_name,
   }));
 
-  const general = materials.filter((m) => !m.participant_id);
+  const originalPdf = technical ? materials.find((m) => !m.participant_id && m.type === "pdf" && m.version === "prompt-original") : undefined;
+  const general = materials.filter((m) => !m.participant_id && m.id !== originalPdf?.id);
   const byParticipant = (id: string) => materials.filter((m) => m.participant_id === id);
 
   const context = [e.what_was_tested, e.motivation, e.objective, e.conditions].some(Boolean);
@@ -102,9 +105,10 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const hasMethod = Boolean(e.methodology || e.rules || e.limitations || methodItems.some((i) => i.value));
 
   const nav = [
-    participants.length > 0 && ["participantes", editorial ? "Jogos" : "Participantes"],
-    prompts.length > 0 && ["prompt", "Prompt"],
-    (poll || editorial) && ["votacao", "Votação"],
+    participants.length > 0 && ["participantes", editorial || technical ? "Jogos" : "Participantes"],
+    technical && ["avaliacao-tecnica", "Avaliação técnica"],
+    (prompts.length > 0 || technical) && ["prompt", "Prompt"],
+    (poll || editorial || technical) && ["votacao", "Votação"],
     context && ["contexto", "Contexto"],
     hasMethod && ["metodologia", "Metodologia"],
     general.length > 0 && ["materiais", "Materiais"],
@@ -142,7 +146,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
               {participants.length > 0 && <li className="flex items-center gap-1.5"><Users size={15} aria-hidden /> {participants.length} participantes</li>}
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {editorial && participants.length > 0 && <a href="#participantes" className="rounded-md bg-royal px-4 py-2 text-sm font-medium text-white hover:bg-electric">Testar os jogos</a>}
+              {(editorial || technical) && participants.length > 0 && <a href="#participantes" className="rounded-md bg-royal px-4 py-2 text-sm font-medium text-white hover:bg-electric">Testar os jogos</a>}
               <ShareButton url={`/experimentos/${e.slug}`} title={e.title} entity={{ type: "experiment", id: e.id }} />
               {poll && <a href="#votacao" className="text-sm text-sky hover:underline"><PollBadge poll={poll} /></a>}
             </div>
@@ -165,22 +169,33 @@ export default async function ExperimentPage({ params, searchParams }: { params:
 
       <Container className="max-w-5xl">
         {participants.length > 0 && (
-          <Section id="participantes" title={editorial ? "Jogos do desafio" : "Resultados individuais"}>
+          <Section id="participantes" title={editorial || technical ? "Jogos do desafio" : "Resultados individuais"}>
             {e.requires_desktop && (
               <p className="mb-5 flex items-start gap-2 rounded-md border border-navy-700 bg-navy-900/60 p-3 text-sm text-muted">
                 <Monitor size={16} className="mt-0.5 shrink-0 text-sky" aria-hidden />
-                Alguns projetos podem exigir teclado ou computador. Use &quot;Copiar link&quot; para testar depois em um computador.
+                {technical ? "Os jogos foram feitos prioritariamente para computadores com teclado e mouse. Use “Copiar link” para jogar depois." : "Alguns projetos podem exigir teclado ou computador. Use “Copiar link” para testar depois em um computador."}
               </p>
             )}
-            <div className={`grid gap-4 ${ordered.length >= 3 ? "lg:grid-cols-3" : ""} ${ordered.length >= 2 ? "sm:grid-cols-2" : ""}`}>
-              {ordered.map((p) => <ParticipantCard key={p.id} p={p} materials={byParticipant(p.id)} game={Boolean(editorial)} />)}
+            <div className={`grid gap-4 ${ordered.length === 3 ? "lg:grid-cols-3" : ""} ${ordered.length >= 2 ? "sm:grid-cols-2" : ""}`}>
+              {ordered.map((p) => <ParticipantCard key={p.id} p={p} materials={byParticipant(p.id)} game={Boolean(editorial)} contest={Boolean(technical)} />)}
             </div>
             {editorial && <DevelopmentTimes participants={ordered} />}
           </Section>
         )}
 
-        {prompts.length > 0 && (
+        {technical && (
+          <Section id="avaliacao-tecnica" title="Avaliação técnica">
+            <TechnicalResults evaluation={technical} participants={participants} />
+          </Section>
+        )}
+
+        {(prompts.length > 0 || technical) && (
           <Section id="prompt" title={prompts.length > 1 ? "Prompts utilizados" : "Prompt original"}>
+            {originalPdf && <p className="mb-4 rounded-lg border border-navy-700 bg-navy-900 p-4 text-sm text-muted">
+              <a className="font-semibold text-sky underline underline-offset-4" href={originalPdf.url ?? `/api/materiais/${originalPdf.id}/download`} download>{originalPdf.title}</a>
+              {originalPdf.description && <span className="mt-1 block">{originalPdf.description}</span>}
+            </p>}
+            {prompts.length === 0 && <p className="text-sm text-muted">O texto integral do prompt aguarda disponibilização.</p>}
             <div className="space-y-6">
               {prompts.map((lp) => (
                 <div key={lp.version.id}>
@@ -196,8 +211,8 @@ export default async function ExperimentPage({ params, searchParams }: { params:
           </Section>
         )}
 
-        {(poll || editorial) && (
-          <Section id="votacao" title={editorial ? e.title : "Votação popular"} eyebrow="Votação popular">
+        {(poll || editorial || technical) && (
+          <Section id="votacao" title={technical?.question ?? (editorial ? e.title : "Votação popular")} eyebrow="Votação popular">
             {editorial && <p className="mb-4 text-sm text-muted">{editorial.pollDescription}</p>}
             <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
               {poll ? <VotePanel

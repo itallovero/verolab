@@ -7,7 +7,7 @@ import { formatDate, formatDuration, formatMoney, hostOf } from "@/lib/format";
 import type { Material, Participant } from "@/lib/types";
 
 /** Card idêntico para todos os participantes: mesma hierarquia, mesma estrutura, sem destaque privilegiado. */
-export function ParticipantCard({ p, materials, game = false }: { p: Participant; materials: Material[]; game?: boolean }) {
+export function ParticipantCard({ p, materials, game = false, contest = false }: { p: Participant; materials: Material[]; game?: boolean; contest?: boolean }) {
   const duration = formatDuration(p.dev_time_value, p.dev_time_unit, p.dev_time_approximate);
   const cost = formatMoney(p.cost_amount, p.cost_currency);
   const company = p.company ?? p.model?.provider?.name ?? null;
@@ -35,14 +35,14 @@ export function ParticipantCard({ p, materials, game = false }: { p: Participant
           {p.play_url && (
             <TrackedLink href={p.play_url} event="play_click" entityType="participant" entityId={p.id}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-royal px-4 text-sm font-medium text-white transition-colors hover:bg-electric">
-              <Gamepad2 size={16} aria-hidden /> {game && p.project_name ? `Jogar ${p.project_name}` : "Testar projeto"} <ExternalLink size={13} className="opacity-70" aria-hidden />
+              <Gamepad2 size={16} aria-hidden /> {contest ? "Jogar agora" : game && p.project_name ? `Jogar ${p.project_name}` : "Testar projeto"} <ExternalLink size={13} className="opacity-70" aria-hidden />
             </TrackedLink>
           )}
           <div className="flex gap-2">
             {p.repo_url && (
               <TrackedLink href={p.repo_url} event="repo_click" entityType="participant" entityId={p.id}
                 className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md border border-navy-700 bg-navy-900 px-3 text-[13px] font-medium text-ice hover:border-navy-600 hover:bg-navy-800">
-                <Code2 size={15} aria-hidden /> Consultar código-fonte
+                <Code2 size={15} aria-hidden /> {contest ? "Ver código-fonte" : "Consultar código-fonte"}
               </TrackedLink>
             )}
             {p.play_url && <CopyButton text={p.play_url} label="Copiar link" copiedLabel="Link copiado" className="flex-1 justify-center" />}

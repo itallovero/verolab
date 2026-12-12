@@ -8,6 +8,7 @@
  * Este arquivo não usa aliases de import para poder ser executado diretamente pelo Node.
  */
 import { z } from "zod";
+import { technicalEvaluationSchema } from "../technical-evaluation.ts";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // ---------------------------------------------------------------------------
@@ -105,6 +106,7 @@ export const ExperimentInput = z.object({
   execution_conditions: optText(2000),
   limitations: optText(),
   organizer_note: optText(2000),
+  technical_evaluation: technicalEvaluationSchema.nullable().optional(),
   requires_desktop: z.boolean().optional(),
   social_links: z.array(z.object({ platform: z.string().max(40), url: z.string().url().regex(/^https:\/\//), title: z.string().max(120).optional() })).optional(),
   related_experiment_ids: z.array(z.string().uuid()).optional(),

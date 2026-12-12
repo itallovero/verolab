@@ -1,3 +1,5 @@
+import type { TechnicalEvaluation } from "./technical-evaluation";
+
 // Tipos das entidades principais (espelham supabase/migrations). Mantenha sincronizado.
 export type PublicationStatus = "draft" | "published" | "archived";
 export type ExperimentKind = "competition" | "individual_test" | "news" | "demo" | "study" | "informative";
@@ -79,6 +81,7 @@ export interface Experiment {
   execution_conditions: string | null;
   limitations: string | null;
   organizer_note: string | null;
+  technical_evaluation?: TechnicalEvaluation | null;
   requires_desktop: boolean;
   social_links: SocialLink[];
   related_experiment_ids: string[];

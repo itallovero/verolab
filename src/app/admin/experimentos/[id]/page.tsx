@@ -180,6 +180,14 @@ export default async function EditExperiment({ params }: { params: Promise<{ id:
           </ActionForm>
         </Panel>
 
+        <Panel title="Avaliação técnica" description="Critérios, notas, premiações e ocorrências editoriais. O ranking popular continua sendo calculado pela votação.">
+          <ActionForm action={updateExperimentAction} submitLabel="Salvar avaliação técnica">
+            <input type="hidden" name="id" value={e.id} />
+            <TextArea label="Avaliação técnica (JSON)" name="technical_evaluation" rows={8}
+              defaultValue={e.technical_evaluation ? JSON.stringify(e.technical_evaluation, null, 2) : ""} />
+          </ActionForm>
+        </Panel>
+
         <Panel id="participantes" title="Participantes" description={pollStarted ? "Dados de entrega estão congelados porque a votação já começou." : "Quantidade variável. Vincule modelos cadastrados para alimentar o ranking."}>
           <div className="space-y-3">
             {participants.map((p) => (

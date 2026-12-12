@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { PageTitle } from "@/components/admin/fields";
+import { importDraftAction } from "@/app/admin/actions";
+import { ActionForm } from "@/components/admin/action-form";
+import { PageTitle, TextArea } from "@/components/admin/fields";
 import { buttonClass } from "@/components/ui/button";
 import { Badge, EmptyState } from "@/components/ui/primitives";
 import { requireStaff } from "@/lib/auth";
@@ -23,6 +25,14 @@ export default async function AdminExperiments({ searchParams }: { searchParams:
     <>
       <PageTitle title="Experimentos" description="Todos os experimentos, incluindo rascunhos e arquivados."
         actions={<Link href="/admin/experimentos/novo" className={buttonClass("primary", "sm")}><Plus size={14} aria-hidden /> Novo experimento</Link>} />
+      <details className="mb-5 rounded-lg border border-navy-700 p-4">
+        <summary className="cursor-pointer text-sm font-medium text-sky">Importar rascunho</summary>
+        <div className="mt-4">
+          <ActionForm action={importDraftAction} submitLabel="Importar em rascunho">
+            <TextArea label="JSON do rascunho" name="draft_json" rows={8} required hint="Use o formato do CLI. Atualiza rascunhos pelo slug e mantém a votação em preparação." />
+          </ActionForm>
+        </div>
+      </details>
       <form className="mb-4 flex flex-col gap-2 sm:flex-row">
         <input name="q" defaultValue={q} placeholder="Buscar por título, código ou slug" className="field h-10 sm:max-w-sm" />
         <select name="status" defaultValue={status ?? ""} className="field h-10 sm:max-w-[180px]">

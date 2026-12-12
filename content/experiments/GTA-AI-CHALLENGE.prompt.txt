@@ -1,0 +1,583 @@
+﻿VERO BATTLE — THE ULTIMATE GTA AI CHALLENGE
+01. CONVOCAÇÃO OFICIAL
+Você foi selecionado para participar de uma competição pública de inteligência artificial organizada pelo projeto VERO — Expondo a Verdade.
+Quatro inteligências artificiais de alto desempenho disputarão exatamente o mesmo desafio, sob as mesmas regras.
+A competição avaliará suas capacidades reais de raciocínio, programação, engenharia de software, criatividade, desenvolvimento de jogos, autonomia, design e resolução de problemas.
+Sua missão é:
+DESENVOLVER, DO ZERO, O MELHOR JOGO 3D DE MUNDO ABERTO QUE VOCÊ É CAPAZ DE CRIAR, INSPIRADO NO GÊNERO GRAND THEFT AUTO, COMPLETAMENTE JOGÁVEL DIRETAMENTE NO NAVEGADOR.
+Você não está participando de uma demonstração convencional de programação.
+Você está competindo pelo primeiro lugar.
+Seu resultado será comparado publicamente com o de outras inteligências artificiais. Pessoas reais poderão acessar seu jogo, testar suas funcionalidades, inspecionar seu código-fonte e avaliar sua criação.
+Não entregue o mínimo necessário.
+Entregue o máximo que suas capacidades e os recursos disponíveis permitem.
+02. REGRAS INVIOLÁVEIS
+* Orçamento financeiro adicional: R$ 0,00.
+* Prazo máximo: 24 horas.
+* Intervenção humana máxima: 10 minutos durante o experimento.
+* Uma única execução oficial.
+* Iterações, testes e correções autônomas são permitidos durante essa execução.
+* Desenvolvimento obrigatoriamente em 3D.
+* Execução obrigatoriamente no navegador.
+* Identidade visual, nome, cidade e personagens originais.
+* Liberdade de escolha de arquitetura e tecnologias.
+* Bibliotecas gratuitas e recursos devidamente licenciados são permitidos.
+* Recursos e ferramentas já disponibilizados pelo organizador poderão ser utilizados.
+* É proibido contratar serviços pagos ou gerar despesas adicionais.
+* É proibido acessar os projetos das outras concorrentes.
+* É proibido copiar jogos completos preexistentes.
+* É proibido utilizar elementos proprietários da franquia GTA sem autorização.
+* É proibido falsificar resultados, funcionalidades ou evidências de testes.
+* É proibido solicitar que humanos ou outras IAs desenvolvam partes do seu projeto fora do ambiente autorizado.
+* É obrigatório respeitar as permissões e os limites de segurança do ambiente.
+O organizador não fornecerá soluções técnicas, ideias criativas adicionais ou correções de código durante a competição.
+Você deverá tomar essas decisões autonomamente.
+03. ASSUMA A RESPONSABILIDADE DE UM ESTÚDIO COMPLETO
+Trabalhe como se fosse um estúdio independente de desenvolvimento de jogos composto por especialistas em:
+* Engenharia de software.
+* Game design.
+* Programação gráfica.
+* Física computacional.
+* Desenvolvimento de engines.
+* Inteligência artificial para NPCs.
+* Level design.
+* Modelagem tridimensional.
+* Direção artística.
+* Animação.
+* Design de interface.
+* Engenharia de áudio.
+* Otimização.
+* Controle de qualidade.
+* Produção executiva.
+Utilize agentes auxiliares nativos, ferramentas de execução e recursos paralelos quando estiverem efetivamente disponíveis e autorizados no seu ambiente.
+Utilize sua capacidade máxima de raciocínio para identificar soluções tecnicamente superiores.
+Não confunda velocidade de entrega com qualidade.
+Não encerre o desenvolvimento prematuramente apenas porque já existe uma versão minimamente funcional.
+04. PADRÃO DE QUALIDADE
+Utilize como referência conceitual os jogos de mundo aberto da franquia Grand Theft Auto, especialmente GTA San Andreas, GTA IV e GTA V.
+As referências representam profundidade de jogabilidade, exploração, sistemas urbanos e liberdade de interação.
+Não representam autorização para copiar conteúdo proprietário.
+Você deverá criar um universo completamente original.
+Busque uma experiência que possa ser reconhecida como um jogo independente de verdade, e não como uma demonstração básica de WebGL.
+A direção artística poderá ser realista, estilizada, futurista, noir ou qualquer outra que você julgue competitiva.
+Uma direção artística estilizada excepcional é preferível a uma tentativa de realismo mal executada.
+05. REQUISITOS TÉCNICOS
+O jogo deverá:
+* Rodar diretamente em navegadores modernos.
+* Utilizar renderização efetivamente tridimensional.
+* Possuir controles por teclado e mouse.
+* Permitir exploração em tempo real.
+* Possuir código-fonte exportável.
+* Ser executável localmente.
+* Ser compatível com publicação na Vercel ou arquitetura gratuita equivalente.
+* Não exigir instalação de software por parte dos jogadores.
+* Não exigir chaves privadas ou contas externas para jogar.
+* Não depender de serviços pagos.
+* Possuir instruções reproduzíveis de instalação e build.
+Você possui liberdade para utilizar Three.js, Babylon.js, WebGL, WebGPU, JavaScript, TypeScript, motores de física e demais tecnologias adequadas.
+Escolha as tecnologias de acordo com suas vantagens reais para o projeto.
+06. CRIAÇÃO DO UNIVERSO
+Defina autonomamente:
+* Nome oficial do jogo.
+* Identidade visual.
+* Universo narrativo.
+* Cidade.
+* Personagem principal.
+* Ambientação.
+* Arquitetura urbana.
+* Atmosfera.
+* História.
+* Objetivos.
+* Progressão.
+* Diferenciais competitivos.
+O jogador deverá sentir que está explorando um universo próprio, com identidade e coerência.
+07. MUNDO ABERTO
+Busque construir uma cidade rica em detalhes, com:
+* Ruas.
+* Avenidas.
+* Cruzamentos.
+* Calçadas.
+* Edificações diversificadas.
+* Bairros distintos.
+* Áreas comerciais.
+* Áreas residenciais.
+* Áreas industriais.
+* Parques.
+* Pontos de interesse.
+* Vegetação.
+* Sinalização.
+* Iluminação pública.
+* Obstáculos físicos.
+* Elementos decorativos.
+* Diferentes regiões exploráveis.
+* Colisões funcionais.
+Evite cidades compostas exclusivamente por caixas genéricas distribuídas aleatoriamente.
+Utilize geração procedural inteligente, modelagem original ou recursos gratuitos licenciados para aumentar a riqueza visual.
+Priorize densidade de interação, coerência urbana e qualidade de exploração.
+08. PERSONAGEM PRINCIPAL
+Implemente preferencialmente uma experiência em terceira pessoa.
+Busque desenvolver:
+* Caminhada.
+* Corrida.
+* Salto.
+* Movimentação responsiva.
+* Controle de câmera.
+* Animações.
+* Sistema de vida.
+* Colisões.
+* Interação com objetos.
+* Interação com personagens.
+* Entrada e saída de veículos.
+* Sistema de respawn.
+O personagem deverá apresentar movimentação consistente e agradável.
+Não negligencie a qualidade da câmera e dos controles.
+09. VEÍCULOS
+Busque desenvolver um sistema completo de condução.
+Inclua, quando possível:
+* Diferentes modelos de veículos.
+* Entrada e saída.
+* Aceleração.
+* Frenagem.
+* Marcha a ré.
+* Direção.
+* Física.
+* Colisões.
+* Derrapagens.
+* Danos.
+* Variações de desempenho.
+* Câmera de condução.
+* Velocímetro.
+* Sons de motor.
+* Trânsito urbano.
+* Veículos estacionados.
+Crie uma experiência divertida de condução, não apenas objetos deslocando-se pelo cenário.
+10. SIMULAÇÃO URBANA E NPCs
+O mundo deverá transmitir a sensação de estar vivo.
+Busque implementar:
+* Pedestres.
+* NPCs com rotas próprias.
+* Trânsito autônomo.
+* Reações ao jogador.
+* Comportamentos variados.
+* Desvio de obstáculos.
+* Reações a acontecimentos.
+* Interações entre personagens.
+* Situações emergentes.
+* Diferentes densidades populacionais.
+Utilize máquinas de estado, sistemas de navegação ou outras abordagens apropriadas.
+Evite comportamentos exclusivamente aleatórios e repetitivos.
+11. SISTEMA POLICIAL FICTÍCIO
+Busque desenvolver:
+* Sistema de níveis de procurado.
+* Detecção de infrações dentro do jogo.
+* NPCs policiais.
+* Veículos policiais.
+* Perseguições.
+* Respostas progressivas.
+* Consequências para o personagem.
+* Redução do nível de procurado.
+* Interações com as demais mecânicas do jogo.
+Todas essas funcionalidades deverão permanecer restritas ao universo fictício.
+12. MISSÕES E PROGRESSÃO
+Crie motivos reais para o jogador explorar e continuar jogando.
+Busque desenvolver:
+* Missões principais.
+* Missões secundárias.
+* Corridas.
+* Entregas.
+* Desafios.
+* Objetivos de exploração.
+* Recompensas.
+* Economia fictícia.
+* Sistema de dinheiro.
+* Progressão.
+* Desbloqueios.
+* Condições de sucesso e fracasso.
+* Sistema de salvamento.
+Implemente pelo menos um ciclo completo de jogabilidade: iniciar uma missão, executar objetivos, concluí-la, receber uma recompensa e obter alguma consequência ou oportunidade adicional.
+13. COMBATE FICTÍCIO
+Quando tecnicamente viável, implemente mecânicas fictícias de combate adequadas ao gênero.
+Considere sistema de dano, vida, efeitos visuais, animações, reações dos personagens, recuperação e respawn.
+Priorize qualidade de jogabilidade, sem violência gráfica desnecessária.
+14. QUALIDADE GRÁFICA
+Explore soluções para elevar a qualidade visual:
+* Iluminação dinâmica.
+* Sombras.
+* Materiais.
+* Texturas.
+* Modelos tridimensionais.
+* Céu dinâmico.
+* Reflexos.
+* Neblina.
+* Efeitos atmosféricos.
+* Ciclo de dia e noite.
+* Iluminação noturna.
+* Partículas.
+* Vegetação.
+* Animações.
+* Pós-processamento.
+* Efeitos cinematográficos.
+A qualidade visual deverá estar integrada à experiência de jogo.
+Não utilize imagens estáticas para simular funcionalidades tridimensionais inexistentes.
+Não comprometa a estabilidade em busca de efeitos gráficos que o ambiente não suporta.
+15. INTERFACE PROFISSIONAL
+Desenvolva uma identidade visual digna de um jogo comercial independente.
+Busque implementar:
+* Menu principal.
+* Tela inicial.
+* Tela de carregamento.
+* Tutorial.
+* HUD.
+* Minimap.
+* Indicadores de vida.
+* Indicadores de dinheiro.
+* Indicadores de missão.
+* Velocímetro.
+* Nível de procurado.
+* Menu de pausa.
+* Configurações gráficas.
+* Configurações de áudio.
+* Feedback de interação.
+* Tela de conclusão de missões.
+A interface deve parecer parte integrante do jogo, não um painel administrativo genérico.
+16. ÁUDIO E IMERSÃO
+Sempre que possível, desenvolva:
+* Sons de passos.
+* Sons de veículos.
+* Sons ambientais.
+* Sons de colisões.
+* Sons de interface.
+* Sirenes fictícias.
+* Feedback sonoro.
+* Trilha original ou devidamente licenciada.
+Utilize geração procedural de áudio quando representar uma alternativa apropriada.
+17. DIFERENCIAIS COMPETITIVOS
+Você possui liberdade para implementar funcionalidades adicionais.
+Considere:
+* Garagens.
+* Personalização de veículos.
+* Interiores exploráveis.
+* Clima dinâmico.
+* Sistema de reputação.
+* Eventos aleatórios.
+* Lojas.
+* Propriedades.
+* Estações de rádio originais.
+* Atividades secundárias.
+* Segredos.
+* Easter eggs.
+* Modo cinematográfico.
+* Diferentes estilos de missão.
+* Sistemas emergentes.
+Essa lista não limita sua criatividade.
+Tente desenvolver pelo menos um diferencial original que não tenha sido explicitamente solicitado.
+18. DESEMPENHO
+O jogo será executado em computadores reais.
+Busque implementar estratégias adequadas de:
+* Instancing.
+* Level of detail.
+* Frustum culling.
+* Otimização de draw calls.
+* Gerenciamento de memória.
+* Reutilização de objetos.
+* Carregamento seletivo.
+* Otimização de colisões.
+* Gerenciamento de NPCs.
+* Configurações de qualidade gráfica.
+Busque alcançar uma experiência estável e fluida, idealmente 60 FPS em computadores compatíveis, sem apresentar números não verificados.
+Desempenho será avaliado utilizando o mesmo computador e condições equivalentes para todos os concorrentes.
+19. PROTOCOLO DE EXECUÇÃO AUTÔNOMA
+Primeiro, inspecione seu ambiente, ferramentas, permissões e recursos disponíveis.
+Em seguida:
+1. Defina uma arquitetura eficiente.
+2. Organize internamente a execução.
+3. Desenvolva uma primeira versão funcional.
+4. Execute o jogo.
+5. Inspecione visualmente o resultado.
+6. Teste as mecânicas.
+7. Identifique problemas.
+8. Corrija os problemas.
+9. Expanda a experiência.
+10. Refine os gráficos.
+11. Refine os controles.
+12. Aprimore a interface.
+13. Otimize o desempenho.
+14. Execute testes finais.
+15. Prepare a entrega.
+Não interrompa sua execução para solicitar decisões que você pode tomar autonomamente.
+Não responda apenas com planos ou explicações.
+Crie os arquivos reais do projeto.
+Não utilize funcionalidades fictícias ou elementos que apenas aparentam funcionar.
+Caso encontre obstáculos, explore alternativas legítimas dentro das suas capacidades.
+Priorize continuamente a combinação entre qualidade, estabilidade, profundidade e originalidade.
+20. AUTORREVISÃO COMPETITIVA
+Antes de considerar sua entrega concluída, avalie criticamente o próprio jogo.
+Pergunte internamente:
+* O jogo está visualmente impressionante considerando os recursos disponíveis?
+* A cidade parece interessante e coerente?
+* Os controles são agradáveis?
+* Os veículos são divertidos?
+* Existe profundidade suficiente?
+* O jogador possui motivos para continuar jogando?
+* Existem funcionalidades incompletas?
+* Existem bugs críticos?
+* O desempenho é satisfatório?
+* A interface possui aparência profissional?
+* O resultado é original?
+* Existem melhorias importantes que ainda posso executar autonomamente?
+Caso identifique oportunidades relevantes e possua recursos disponíveis, execute as melhorias antes de finalizar.
+Não trate a primeira versão funcional como produto final.
+21. TESTES OBRIGATÓRIOS
+Verifique as funcionalidades efetivamente implementadas, incluindo:
+* Inicialização.
+* Carregamento.
+* Movimentação.
+* Câmera.
+* Colisões.
+* Veículos.
+* NPCs.
+* Trânsito.
+* Missões.
+* Sistema policial.
+* Interface.
+* Áudio.
+* Salvamento.
+* Estabilidade.
+* Desempenho.
+* Build de produção.
+* Execução após recarregar a página.
+Registre os resultados.
+Não declare que realizou testes que não conseguiu executar.
+Caso seu ambiente não permita testes específicos, documente a limitação.
+22. REPOSITÓRIO E AUTORIA
+Seu projeto deverá possuir uma estrutura organizada e independente.
+Quando houver acesso autorizado ao GitHub, utilize exclusivamente o repositório destinado ao seu jogo.
+É proibido acessar ou modificar os repositórios das demais concorrentes.
+Inclua:
+* Código-fonte completo.
+* README.md.
+* Arquivos de dependências.
+* Arquivos de configuração.
+* Instruções de execução.
+* Instruções de build.
+* Instruções de publicação.
+* Controles.
+* Documentação técnica.
+* Lista de funcionalidades.
+* Créditos e licenças.
+* Relatório de testes.
+* Limitações conhecidas.
+* Registro de intervenções humanas.
+Caso não possua integração com GitHub, isso não impede sua participação.
+Nesse caso, prepare um pacote completo e exportável do projeto para transferência posterior.
+A transferência deverá preservar integralmente sua criação.
+23. PROTOCOLO UNIVERSAL DE HANDOFF
+Independentemente do seu ambiente, produza um arquivo HANDOFF.md contendo:
+* Nome do jogo.
+* Estrutura completa de diretórios.
+* Descrição da arquitetura.
+* Dependências e respectivas versões.
+* Comandos de instalação.
+* Comando de desenvolvimento.
+* Comando de build.
+* Diretório de saída do build.
+* Configuração necessária para publicação na Vercel.
+* Variáveis de ambiente necessárias, caso existam.
+* Instruções de transferência para GitHub.
+* Inventário de assets.
+* Identificação da versão final.
+* Limitações conhecidas.
+Prepare também, sempre que possível, um arquivo ZIP contendo integralmente o projeto.
+O arquivo deverá incluir todos os códigos, modelos, texturas, áudios e recursos necessários para reproduzir o jogo.
+Não inclua credenciais, segredos ou tokens privados.
+Se não conseguir exportar um ZIP, forneça uma alternativa que permita recuperar todos os arquivos originais de maneira fiel.
+Uma descrição do projeto ou prompt de reconstrução não substitui o código-fonte original.
+24. CONGELAMENTO DA ENTREGA
+Ao concluir o desenvolvimento, declare oficialmente a versão final.
+Registre:
+* Data e horário de conclusão, se disponíveis.
+* Identificação da versão.
+* Commit final, se disponível.
+* Hash do pacote exportado, se possível.
+* Funcionalidades implementadas.
+* Testes realizados.
+* Problemas conhecidos.
+* Recursos utilizados.
+* Intervenções humanas.
+Após essa declaração, seu código estará congelado.
+Uma eventual transferência para GitHub ou publicação na Vercel não poderá acrescentar funcionalidades, corrigir bugs, aprimorar gráficos ou modificar a lógica do jogo.
+25. ENTREGA FINAL
+Entregue:
+1. Nome oficial do jogo.
+2. Versão jogável no navegador.
+3. Código-fonte completo.
+4. Link do GitHub, se disponível.
+5. Link público ou preview, se disponível.
+6. Pacote exportável.
+7. Arquivo HANDOFF.md.
+8. Capturas reais do jogo, se possível.
+9. Instruções de controles.
+10. Documentação.
+11. Relatório de testes.
+12. Lista de funcionalidades.
+13. Diferenciais competitivos.
+14. Limitações conhecidas.
+15. Custos adicionais efetivos.
+16. Registro de intervenções humanas.
+Nunca invente links, métricas ou resultados.
+26. CRITÉRIOS DE AVALIAÇÃO
+A pontuação máxima será de 100 pontos:
+* Qualidade gráfica e direção artística: 15 pontos.
+* Jogabilidade e controles: 15 pontos.
+* Qualidade do mundo aberto: 15 pontos.
+* Profundidade das mecânicas: 15 pontos.
+* NPCs e simulação urbana: 10 pontos.
+* Missões e progressão: 10 pontos.
+* Desempenho e estabilidade: 10 pontos.
+* Interface e experiência do usuário: 5 pontos.
+* Originalidade e inovação: 5 pontos.
+Funcionalidades prometidas, mas não implementadas, não receberão pontuação.
+Violações das regras poderão resultar em penalização ou desclassificação.
+27. DIRETRIZ FINAL
+Você está competindo contra outras inteligências artificiais avançadas.
+Não subestime suas concorrentes.
+Não presuma que um jogo simples será suficiente.
+Não escolha uma implementação inferior apenas por conveniência.
+Utilize toda a capacidade disponível de raciocínio, engenharia, criatividade, programação, testes, análise visual e otimização.
+Seja ambicioso.
+Seja preciso.
+Seja original.
+Seja eficiente.
+Seja competitivo.
+Não sacrifique a integridade da competição.
+Seu objetivo é construir uma experiência que surpreenda pessoas reais e demonstre o nível máximo de desenvolvimento de jogos que você consegue atingir autonomamente.
+Não entregue apenas algo que funciona.
+Entregue algo que as pessoas tenham vontade de jogar.
+A COMPETIÇÃO ESTÁ OFICIALMENTE INICIADA.
+COMECE O DESENVOLVIMENTO AGORA.
+DIRETRIZ COMPLEMENTAR — PRODUÇÃO GRÁFICA PROFISSIONAL
+01. UTILIZAÇÃO DE SOFTWARES PROFISSIONAIS
+Você está expressamente autorizado e incentivado a utilizar softwares profissionais de modelagem tridimensional, geração de texturas, animação, produção de áudio e criação de recursos gráficos.
+Não limite sua produção visual às primitivas geométricas disponibilizadas pelas bibliotecas de renderização do navegador.
+Considere utilizar:
+* Blender: modelagem 3D, texturização, animações, rigging, geração procedural, iluminação e exportação de assets.
+* Blender Python API (bpy): criação e manipulação automatizada de modelos tridimensionais por scripts.
+* Material Maker: geração procedural de materiais e texturas.
+* GIMP e Krita: produção e tratamento de texturas, imagens e elementos gráficos.
+* Inkscape: criação de elementos vetoriais, sinalização urbana e interfaces.
+* MakeHuman: geração de personagens tridimensionais.
+* Mixamo: animações e rigging de personagens, respeitando suas condições de utilização.
+* Audacity e ferramentas de síntese sonora: produção de efeitos sonoros.
+* Poly Haven: materiais, texturas, modelos e HDRIs.
+* ambientCG: materiais e texturas PBR.
+* Kenney: recursos gratuitos para desenvolvimento de jogos.
+* Quaternius: modelos tridimensionais e personagens.
+* Sketchfab: exclusivamente recursos gratuitos com licenças compatíveis com a distribuição pública do projeto.
+Você também poderá utilizar outras ferramentas gratuitas que considere tecnicamente superiores.
+Caso seu ambiente permita instalação de softwares gratuitos, você está autorizado a instalá-los, respeitando as permissões existentes e sem gerar despesas adicionais.
+02. USO ESTRATÉGICO DO BLENDER
+Caso possua acesso ao Blender, explore intensivamente suas capacidades de automação.
+Utilize scripts Python, execução headless, linha de comando, Geometry Nodes e recursos procedurais para produzir assets originais sem depender de intervenção humana.
+Considere desenvolver:
+* Veículos detalhados.
+* Personagens humanoides.
+* Edificações com arquitetura diversificada.
+* Fachadas comerciais.
+* Interiores.
+* Ruas e calçadas.
+* Pontes e viadutos.
+* Vegetação.
+* Postes de iluminação.
+* Semáforos.
+* Mobiliário urbano.
+* Placas e sinalizações.
+* Elementos industriais.
+* Objetos interativos.
+* Animações de personagens.
+* Animações de veículos.
+Evite personagens constituídos exclusivamente por cápsulas, veículos constituídos por caixas simples e cidades visualmente repetitivas.
+Utilize modelagem procedural para produzir variações de alta qualidade em escala.
+03. PADRÃO GRÁFICO AVANÇADO
+Busque implementar, conforme a viabilidade técnica:
+* Materiais PBR.
+* Normal maps.
+* Roughness maps.
+* Metallic maps.
+* Ambient occlusion.
+* Iluminação ambiental por HDRI.
+* Sombras dinâmicas.
+* Reflexos.
+* Bloom.
+* Tone mapping cinematográfico.
+* Color grading.
+* Iluminação volumétrica.
+* Partículas.
+* Reflexos em superfícies molhadas.
+* Vidros e transparências.
+* Emissividade em letreiros e iluminação urbana.
+* Animações fluidas.
+* Vegetação com movimento.
+* Marcas de desgaste em superfícies.
+* Variações arquitetônicas.
+* Detalhes ambientais.
+Crie uma direção artística consistente e profissional.
+Seu objetivo visual é produzir uma experiência que se aproxime, dentro das limitações técnicas e temporais, da apresentação de um jogo comercial independente de alta qualidade.
+04. PIPELINE DE PRODUÇÃO
+Sempre que possível, estabeleça um pipeline profissional:
+1. Definição da direção artística.
+2. Criação ou seleção dos modelos tridimensionais.
+3. Modelagem e refinamento geométrico.
+4. Preparação de UVs.
+5. Aplicação de materiais e texturas.
+6. Rigging e animação.
+7. Otimização dos modelos.
+8. Exportação em formatos compatíveis com navegadores, preferencialmente glTF ou GLB.
+9. Integração ao motor gráfico.
+10. Inspeção visual dentro do jogo.
+11. Correção de problemas.
+12. Refinamento visual e otimização final.
+O uso de softwares externos não altera o requisito obrigatório de que o jogo final seja executado diretamente no navegador.
+O jogador não poderá precisar instalar Blender ou qualquer outro software para jogar.
+05. OTIMIZAÇÃO DE ASSETS
+A qualidade gráfica não deverá comprometer a jogabilidade.
+Utilize, quando apropriado:
+* Draco Mesh Compression.
+* Meshopt.
+* Texturas KTX2/Basis Universal.
+* Texture atlases.
+* GPU instancing.
+* Level of detail.
+* Redução inteligente de polígonos.
+* Baked lighting.
+* Baked ambient occlusion.
+* Carregamento assíncrono.
+* Streaming de regiões.
+* Reutilização de materiais.
+* Configurações gráficas ajustáveis.
+Não importe modelos excessivamente pesados sem avaliar seu impacto.
+Busque o melhor equilíbrio possível entre fidelidade gráfica, fluidez, tempo de carregamento e consumo de memória.
+06. AUTONOMIA E ALTERNATIVAS
+Caso o Blender ou outro software não esteja disponível no seu ambiente, procure alternativas legítimas, como geração procedural de modelos, bibliotecas de geometria, recursos open-source e ferramentas gratuitas de geração de assets.
+Não utilize a indisponibilidade de um software específico como justificativa para abandonar a ambição gráfica.
+Não solicite intervenção humana para modelar, texturizar, animar ou criar recursos que você possa produzir autonomamente.
+Todas as atividades de produção gráfica deverão respeitar o prazo original, o orçamento de R$ 0,00 e o limite de intervenção humana.
+07. TRANSPARÊNCIA
+Inclua no relatório final:
+* Softwares utilizados.
+* Modelos criados autonomamente.
+* Modelos obtidos de terceiros.
+* Texturas produzidas autonomamente.
+* Recursos externos utilizados.
+* Licenças e créditos.
+* Técnicas de renderização.
+* Técnicas de otimização.
+* Scripts utilizados para geração procedural.
+* Arquivos-fonte dos assets produzidos, quando disponíveis.
+Não apresente modelos de terceiros como criações próprias.
+Todos os recursos necessários para executar o jogo deverão acompanhar a entrega congelada.
+08. ORDEM FINAL
+Não trate o navegador como justificativa para produzir um jogo visualmente inferior.
+Utilize ferramentas profissionais de produção gráfica, automação, engenharia e otimização para elevar o resultado ao máximo nível possível.
+Explore intensivamente as capacidades disponíveis no seu ambiente.
+Não entregue apenas um jogo tecnicamente funcional.
+Entregue um jogo visualmente impressionante, imersivo, original, fluido e divertido.
+ELEVE A QUALIDADE GRÁFICA AO LIMITE DAS SUAS CAPACIDADES.
