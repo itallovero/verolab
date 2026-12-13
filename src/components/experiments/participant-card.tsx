@@ -76,7 +76,7 @@ export function ParticipantCard({ p, materials, game = false, contest = false }:
         {p.notes && <p className="rounded-md border border-navy-700 bg-navy-950/60 p-3 text-xs text-muted">{p.notes}</p>}
         {gallery.length > 0 && (
           <div>
-            <h4 className="mb-2 text-xs text-muted">Capturas do jogo</h4>
+            <h4 className="mb-2 text-xs text-muted">{game || contest ? "Capturas do jogo" : "Capturas do projeto"}</h4>
             <ul className="grid grid-cols-2 gap-2">
               {gallery.map((m) => (
                 <li key={m.id}>
