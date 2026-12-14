@@ -6,10 +6,10 @@ import { LogoMark } from "@/components/site/logo";
  * (nunca imagens de jogos comerciais ou ilustrações artificiais).
  */
 export function ExperimentCover({
-  code, title, coverUrl, coverAlt, participants = [], size = "card", priority = false,
+  code, title, coverUrl, coverAlt, caption, participants = [], size = "card", priority = false,
 }: {
   code: string; title: string; coverUrl: string | null; coverAlt?: string | null;
-  participants?: string[]; size?: "card" | "hero"; priority?: boolean;
+  caption?: string; participants?: string[]; size?: "card" | "hero"; priority?: boolean;
 }) {
   const aspect = size === "hero" ? "aspect-[16/9] sm:aspect-[21/9]" : "aspect-[16/9]";
   if (coverUrl) {
@@ -22,6 +22,11 @@ export function ExperimentCover({
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />
+        {caption && (
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent px-5 pb-4 pt-10">
+            <p className="font-semibold tracking-tight text-white sm:text-lg">{caption}</p>
+          </div>
+        )}
       </div>
     );
   }

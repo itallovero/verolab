@@ -13,7 +13,8 @@ export function ExperimentCard({ item }: { item: ExperimentCardData }) {
       href={`/experimentos/${item.slug}`}
       className="group flex flex-col overflow-hidden rounded-lg border border-navy-700 bg-navy-900/70 transition-colors duration-200 hover:border-navy-600 hover:bg-navy-900"
     >
-      <ExperimentCover code={item.code} title={item.title} coverUrl={item.cover_url} coverAlt={item.cover_alt} participants={names} />
+      <ExperimentCover code={item.code} title={item.title} coverUrl={item.cover_url} coverAlt={item.cover_alt}
+        caption={item.kind === "individual_test" && item.name !== item.title ? item.name : undefined} participants={names} />
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {item.category && <Badge tone="blue">{item.category.name}</Badge>}

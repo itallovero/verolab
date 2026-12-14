@@ -153,6 +153,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
           </div>
           <div className="overflow-hidden rounded-xl border border-navy-700">
             <ExperimentCover code={e.code} title={e.title} coverUrl={e.cover_url} coverAlt={e.cover_alt}
+              caption={e.kind === "individual_test" && e.name !== e.title ? e.name : undefined}
               participants={participants.map((p) => p.model_name)} priority />
           </div>
         </Container>

@@ -16,8 +16,15 @@ export function MaterialList({ materials, compact = false }: { materials: Materi
         const Icon = ICONS[m.type] ?? Link2;
         const href = m.url ?? `/api/materiais/${m.id}/download`;
         const isFile = !m.url && m.storage_path;
+        const playInline = !compact && isFile && m.type === "video" && m.mime_type === "video/mp4";
         return (
-          <li key={m.id}>
+          <li key={m.id} className={playInline ? "sm:col-span-2" : undefined}>
+            {playInline && (
+              <video controls playsInline preload="none" aria-label={m.title}
+                className="mb-2 aspect-video w-full rounded-lg border border-navy-700 bg-navy-950">
+                <source src={`${href}?reproduzir=1`} type="video/mp4" />
+              </video>
+            )}
             <TrackedLink
               href={href}
               event="material_click"
@@ -26,7 +33,7 @@ export function MaterialList({ materials, compact = false }: { materials: Materi
               className={
                 compact
                   ? "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ice/90 hover:bg-navy-800"
-                  : "flex h-full items-start gap-3 rounded-lg border border-navy-700 bg-navy-900/70 p-4 transition-colors hover:border-navy-600 hover:bg-navy-900"
+                  : `flex ${playInline ? "" : "h-full"} items-start gap-3 rounded-lg border border-navy-700 bg-navy-900/70 p-4 transition-colors hover:border-navy-600 hover:bg-navy-900`
               }
             >
               <Icon size={compact ? 15 : 18} className="mt-0.5 shrink-0 text-sky" aria-hidden />

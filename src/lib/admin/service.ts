@@ -220,7 +220,7 @@ export async function deleteParticipant(sb: SupabaseClient, id: string) {
 export const MATERIAL_TYPES = ["game", "site", "app", "repository", "pdf", "document", "spreadsheet", "presentation", "report", "image", "video", "zip", "code", "automation", "link", "other"] as const;
 export const ALLOWED_UPLOAD_MIME = [
   "application/pdf", "application/zip", "application/json", "text/plain", "text/markdown", "text/csv",
-  "image/png", "image/jpeg", "image/webp",
+  "image/png", "image/jpeg", "image/webp", "video/mp4",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",

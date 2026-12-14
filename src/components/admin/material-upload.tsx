@@ -7,7 +7,7 @@ import { getBrowserClient } from "@/lib/supabase/browser";
 import { MATERIAL_TYPE_LABEL } from "@/lib/format";
 
 const ALLOWED = [
-  "application/pdf", "application/zip", "application/json", "text/plain", "text/markdown", "text/csv", "image/png", "image/jpeg", "image/webp",
+  "application/pdf", "application/zip", "application/json", "text/plain", "text/markdown", "text/csv", "image/png", "image/jpeg", "image/webp", "video/mp4",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -60,7 +60,7 @@ export function MaterialForm({ experimentId, participants }: { experimentId: str
         <div className="sm:col-span-2 lg:col-span-3">
           <label className="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-navy-700 p-4 text-sm text-muted hover:border-navy-600">
             <UploadCloud size={18} className="text-sky" aria-hidden />
-            <span>{busy ? "Enviando…" : "Ou envie um arquivo (PDF, ZIP, imagens, documentos; até 50 MB). Arquivos ficam privados até o material ser publicado."}</span>
+            <span>{busy ? "Enviando…" : "Ou envie um arquivo (PDF, ZIP, imagens, MP4, documentos; até 50 MB). Arquivos ficam privados até o material ser publicado."}</span>
             <input type="file" className="sr-only" onChange={onFile} accept={ALLOWED.join(",") + ",.md"} />
           </label>
           {status && <p className="mt-2 text-xs text-muted" role="status">{status}</p>}
