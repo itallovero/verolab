@@ -11,7 +11,7 @@ const ICONS: Partial<Record<MaterialType, typeof FileText>> = {
 
 export function MaterialList({ materials, compact = false }: { materials: Material[]; compact?: boolean }) {
   return (
-    <ul className={compact ? "space-y-1.5" : "grid gap-3 sm:grid-cols-2"}>
+    <ul className={compact ? "space-y-1.5" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
       {materials.map((m) => {
         const Icon = ICONS[m.type] ?? Link2;
         const href = m.url ?? `/api/materiais/${m.id}/download`;
