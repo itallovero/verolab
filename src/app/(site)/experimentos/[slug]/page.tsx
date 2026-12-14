@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { ArrowLeft, CalendarDays, Clock, History, Monitor, Users } from "lucide-react";
 import { ExperimentCard } from "@/components/experiments/experiment-card";
 import { ExperimentCover } from "@/components/experiments/cover";
+import { ExperimentReviewPanel } from "@/components/experiments/experiment-review-panel";
 import { DevelopmentTimes } from "@/components/experiments/development-times";
 import { MaterialList } from "@/components/experiments/material-list";
 import { ParticipantCard } from "@/components/experiments/participant-card";
@@ -20,6 +21,7 @@ import { ShareButton } from "@/components/ui/share-button";
 import { getAdminPanelSession, getCurrentUser } from "@/lib/auth";
 import { getExperimentBySlug, getPollResults } from "@/lib/data/experiments";
 import { getExperimentEditorial } from "@/lib/data/experiment-editorial";
+import { getExperimentReview } from "@/lib/data/experiment-reviews";
 import { KIND_LABEL, STAGE_LABEL, formatDate, seededShuffle } from "@/lib/format";
 import type { PollResults } from "@/lib/types";
 
@@ -64,6 +66,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const { experiment: e, participants, materials, prompts, poll, changelog, related } = data;
   const editorial = getExperimentEditorial(e.code);
   const technical = e.technical_evaluation;
+  const communityReview = e.kind === "individual_test" && !preview ? await getExperimentReview(e.id) : null;
 
   // Ordem aleatória estável por visitante (semente de sessão) — nenhum participante recebe posição privilegiada.
   const seed = (await cookies()).get("vl_seed")?.value ?? crypto.randomUUID();
@@ -109,6 +112,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
     technical && ["avaliacao-tecnica", "Avaliação técnica"],
     (prompts.length > 0 || technical) && ["prompt", "Prompt"],
     (poll || editorial || technical) && ["votacao", "Votação"],
+    communityReview && ["avaliacao", "Avaliação da comunidade"],
     context && ["contexto", "Contexto"],
     hasMethod && ["metodologia", "Metodologia"],
     general.length > 0 && ["materiais", "Materiais"],
@@ -149,6 +153,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
               {(editorial || technical) && participants.length > 0 && <a href="#participantes" className="rounded-md bg-royal px-4 py-2 text-sm font-medium text-white hover:bg-electric">Testar os jogos</a>}
               <ShareButton url={`/experimentos/${e.slug}`} title={e.title} entity={{ type: "experiment", id: e.id }} />
               {poll && <a href="#votacao" className="text-sm text-sky hover:underline"><PollBadge poll={poll} /></a>}
+              {communityReview && <a href="#avaliacao" className="rounded-md bg-royal px-4 py-2 text-sm font-medium text-white hover:bg-electric">Avaliar experimento</a>}
             </div>
           </div>
           <div className="overflow-hidden rounded-xl border border-navy-700">
@@ -241,6 +246,12 @@ export default async function ExperimentPage({ params, searchParams }: { params:
                 </ul>
               </div>
             </div>
+          </Section>
+        )}
+
+        {communityReview && (
+          <Section id="avaliacao" title="Avaliação da comunidade">
+            <ExperimentReviewPanel slug={e.slug} {...communityReview} />
           </Section>
         )}
 

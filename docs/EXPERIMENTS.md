@@ -20,6 +20,10 @@ recursos), prompts vinculados, materiais e redes sociais.
 - Prompts nunca são editados: cada mudança é uma nova versão com hash SHA-256 e nota.
 - Tempos de desenvolvimento são exibidos como aproximados e informados pelo organizador.
 
+## Avaliação de testes individuais
+
+O registro em `experiment_review_forms` ativa as avaliações em um teste individual publicado. A avaliação permanece aberta sem prazo e cada conta pode atualizar suas notas de 1 a 5. A página exibe o total e as médias por critério. O ranking soma exclusivamente os votos das competições.
+
 ## Importação por arquivo
 
 Formato em `content/experiments/README.md`. A importação é idempotente (por slug), sempre cria como
