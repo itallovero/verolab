@@ -1,0 +1,58 @@
+{
+  "experiment": {
+    "slug": "porto-sereno",
+    "name": "Porto Sereno",
+    "title": "Claude Opus 5.5 + VGB — Criando um mundo aberto 3D",
+    "kind": "individual_test",
+    "category_slug": "desenvolvimento-de-jogos",
+    "stage": "completed",
+    "experiment_date": "2026-12-16",
+    "requires_desktop": true,
+    "summary": "Porto Sereno é um jogo original de ação em mundo aberto criado com Claude Opus 5.5 e VGB — Vero Gamer Builder para rodar no navegador desktop.",
+    "description": "Até onde uma inteligência artificial consegue chegar quando recebe uma ferramenta especializada em desenvolvimento de jogos?\n\nO Claude Opus 5.5, da Anthropic, usou a VGB — Vero Gamer Builder, uma skill de desenvolvimento de jogos criada por Itallo, para construir Porto Sereno. O jogo reúne exploração urbana, veículos dirigíveis, missões, perseguições policiais, pedestres, trânsito e cinco configurações gráficas. Roda diretamente no navegador, sem instalação.",
+    "what_was_tested": "Desenvolvimento de jogos · Mundo aberto 3D. Teste individual com uma IA potencializada por uma skill especializada.",
+    "objective": "Avaliar a capacidade do Claude Opus 5.5 de desenvolver um jogo original de ação em mundo aberto para navegador desktop com a VGB. O experimento observou qualidade gráfica, profundidade das mecânicas, organização técnica, aproveitamento dos assets 3D e experiência de gameplay.",
+    "conditions": "Jogo para navegador desktop com teclado e mouse. A documentação registra testes no Chromium. O prompt original ainda não foi divulgado.",
+    "tools": "TypeScript, Three.js r187, WebGL2, Rapier 0.21, WebAssembly, Vite 8, Playwright, GLB, WebP, Meshopt, Web Audio API e LocalStorage.",
+    "resources": "Assets 3D fornecidos previamente e recursos da biblioteca da VGB, com créditos e licenças registrados no repositório do jogo. Hospedagem estática, sem servidor dedicado.",
+    "methodology": "### Resultados técnicos documentados\n\n| Verificação | Resultado no build de produção |\n| --- | --- |\n| Testes automatizados | 21 aprovados de 21 |\n| QA visual | 10 situações registradas |\n| Tamanho do build | Aproximadamente 58–59 MB |\n| Carregamento inicial local | 18,5 s até o menu, com cache vazio |\n\nAs medições de desempenho usaram VSync a 60 Hz e três cenas fixas, com oito segundos em cada uma. Hardware e ambiente do relatório: AMD Ryzen 5 5600, GeForce RTX 4060, 16 GB de RAM, Windows 11, Chromium e janela de 1920 × 1080.\n\n| Preset gráfico | FPS médio nas cenas medidas |\n| --- | ---: |\n| Baixo | 60 |\n| Médio | 60 |\n| Alto | 55,9–60 |\n| Ultra | 49,8–58,6 |\n| Cinemático | 30,1–34,5 |\n\nO desempenho varia com a máquina e a cena. A gravação registra quedas pontuais; o organizador indicou cerca de 18 FPS em um momento. Esse valor instantâneo corresponde à gravação; a tabela reúne as médias do benchmark local.\n\n[Relatório de desempenho](https://github.com/itallovero/porto-sereno/blob/f80be4c7b9ccef4240e580d755c5095b805a551c/docs/RELATORIO-DESEMPENHO.md) · [Relatório de testes](https://github.com/itallovero/porto-sereno/blob/f80be4c7b9ccef4240e580d755c5095b805a551c/docs/RELATORIO-TESTES.md)",
+    "limitations": "- Cenas complexas podem apresentar quedas de desempenho.\n- O apartamento e a lanchonete são os dois interiores acessíveis.\n- Animações e comportamento dos NPCs são simplificados.\n- Os veículos aéreos e aquáticos ficam fora da frota pilotável.\n- A versão utiliza teclado e mouse. Toque e gamepad estão indisponíveis. Safari e Firefox ainda aguardam validação.\n- Alguns assets têm licenças não comerciais. O uso comercial exige substituir os assets incompatíveis e revisar as licenças. [Licenças no repositório do jogo](https://github.com/itallovero/porto-sereno/blob/f80be4c7b9ccef4240e580d755c5095b805a551c/README.md#licen%C3%A7as).",
+    "cover_url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/capa.webp",
+    "cover_alt": "Rafa na calçada de uma avenida de Porto Sereno, em uma captura real do jogo."
+  },
+  "participants": [
+    {
+      "provider": { "name": "Anthropic", "slug": "anthropic" },
+      "model": { "name": "Claude Opus 5.5", "slug": "claude-opus-5-5" },
+      "company": "Anthropic",
+      "model_name": "Claude Opus",
+      "model_version": "5.5",
+      "project_name": "Porto Sereno",
+      "platform": "navegador desktop",
+      "description": "Entrega de Claude Opus 5.5 com VGB — Vero Gamer Builder. O jogo salva partidas e preferências no navegador.",
+      "play_url": "https://itallovero.github.io/porto-sereno/?preset=low",
+      "repo_url": "https://github.com/itallovero/porto-sereno",
+      "features": [
+        "Centro e bairros, praia, orla e baía, com carregamento de quarteirões por distância.",
+        "Dia e noite, chuva e tempestades, pedestres, trânsito, semáforos e dois interiores visitáveis.",
+        "Câmeras em primeira e terceira pessoa, caminhada, corrida, salto, agachamento, combate, vida e proteção.",
+        "Inventário, economia, entrada e saída de veículos e salvamento de progresso.",
+        "17 modelos de veículos, suspensão, dirigibilidade variada, freio de mão, drift, danos, faróis e buzinas.",
+        "Sistema policial com um a cinco estrelas, perseguições, áreas de busca e evasão dentro do jogo.",
+        "Seis missões principais, diálogos legendados, corridas, entregas, dez pacotes escondidos e lojas.",
+        "Menu, HUD, minimapa, mapa interativo, cinco presets gráficos, áudio procedural e duas rádios com música original procedural."
+      ],
+      "sort_order": 1,
+      "materials": [
+        { "title": "Exploração em terceira pessoa", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/terceira-pessoa.webp", "description": "Rafa caminhando no Centro. Captura oficial de QA.", "sort_order": 1, "status": "published" },
+        { "title": "Condução pela avenida", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/conducao.webp", "description": "Condução em câmera externa com o velocímetro visível. Captura oficial de QA.", "sort_order": 2, "status": "published" },
+        { "title": "Centro durante o dia", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/centro-dia.webp", "description": "Vista do Centro entre os edifícios. Captura oficial de QA.", "sort_order": 3, "status": "published" },
+        { "title": "Iluminação noturna", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/centro-noite.webp", "description": "Ruas com iluminação pública e janelas acesas. Captura oficial de QA.", "sort_order": 4, "status": "published" },
+        { "title": "Orla e praia", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/orla.webp", "description": "Condução junto ao calçadão e à praia. Frame da gravação de gameplay.", "sort_order": 5, "status": "published" },
+        { "title": "Perseguição policial", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/perseguicao.webp", "description": "Viaturas em perseguição na cidade à noite. Captura oficial de QA.", "sort_order": 6, "status": "published" },
+        { "title": "Interior do apartamento", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/apartamento.webp", "description": "Um dos dois interiores acessíveis. Captura oficial de QA.", "sort_order": 7, "status": "published" },
+        { "title": "Configurações gráficas", "type": "image", "url": "https://verolab-psi.vercel.app/experimentos-assets/porto-sereno/configuracoes.webp", "description": "Menu com ajustes de gráficos. Frame da gravação de gameplay.", "sort_order": 8, "status": "published" }
+      ]
+    }
+  ]
+}

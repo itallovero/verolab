@@ -67,6 +67,7 @@ export default async function ExperimentPage({ params, searchParams }: { params:
   const editorial = getExperimentEditorial(e.code);
   const technical = e.technical_evaluation;
   const communityReview = e.kind === "individual_test" && !preview ? await getExperimentReview(e.id) : null;
+  const individualGame = e.kind === "individual_test" && e.category?.slug === "desenvolvimento-de-jogos";
 
   // Ordem aleatória estável por visitante (semente de sessão) — nenhum participante recebe posição privilegiada.
   const seed = (await cookies()).get("vl_seed")?.value ?? crypto.randomUUID();
@@ -183,7 +184,8 @@ export default async function ExperimentPage({ params, searchParams }: { params:
               </p>
             )}
             <div className={`grid gap-4 ${ordered.length === 3 ? "lg:grid-cols-3" : ""} ${ordered.length >= 2 ? "sm:grid-cols-2" : ""}`}>
-              {ordered.map((p) => <ParticipantCard key={p.id} p={p} materials={byParticipant(p.id)} game={Boolean(editorial)} contest={Boolean(technical)} />)}
+              {ordered.map((p) => <ParticipantCard key={p.id} p={p} materials={byParticipant(p.id)} game={Boolean(editorial)}
+                contest={Boolean(technical)} standaloneGame={individualGame && Boolean(p.play_url)} />)}
             </div>
             {editorial && <DevelopmentTimes participants={ordered} />}
           </Section>
